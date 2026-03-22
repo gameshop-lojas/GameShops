@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShop | Espadas e Estilos de Combate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0c;
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            border-radius: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 16px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #8b8b9b;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1001;
+        }
+
+        .modal-content {
+            background: #1e1e2a;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 600px;
+            color: #eef2ff;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .qty-input {
+            width: 80px;
+            padding: 4px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background: #333;
+            color: #fff;
+            margin: 0 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1001;
+        }
+
+        .modal-content {
+            background: #1e1e2a;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 600px;
+            color: #eef2ff;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #f59e0b;
+            margin-bottom: 20px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: #eef2ff;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .cat-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            border-color: transparent;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .cat-btn:hover:not(.active) {
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        /* Cards Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        /* Card */
+        .product-card {
+            background: linear-gradient(135deg, rgba(20, 20, 30, 0.9), rgba(15, 15, 22, 0.95));
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .set-badge {
+            background: rgba(245, 158, 11, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #f59e0b;
+        }
+
+        .quantity {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .items-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            font-family: monospace;
+            line-height: 1.6;
+        }
+
+        .items-list span {
+            display: block;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .price-tag {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .buy-btn {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #f59e0b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: rgba(245, 158, 11, 0.3);
+            border-color: #f59e0b;
+        }
+
+        /* Simple Items Section */
+        .simple-items {
+            background: linear-gradient(135deg, rgba(25, 25, 35, 0.6), rgba(18, 18, 25, 0.8));
+            border-radius: 32px;
+            padding: 32px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #f59e0b;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .item-row {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .item-row:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .item-name {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-name i {
+            width: 24px;
+            color: #f59e0b;
+        }
+
+        .item-qty {
+            font-weight: 700;
+            color: #f59e0b;
+            font-size: 1.1rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e1e2a;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: #f59e0b;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 40px;
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        /* About and Extras Content */
+        .about-content, .extras-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        .about-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-content li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .about-content li:before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+        }
+
+        .extras-content h3 {
+            color: #f59e0b;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .extras-content p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-content, .extras-content {
+                padding: 15px;
+            }
+            .categories {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .cat-btn {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .categories {
+                justify-content: center;
+            }
+            .cat-btn {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+            }
+            .product-card {
+                padding: 15px;
+            }
+            .item-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .item-qty, .qty-input, .buy-btn {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div>
+                    <h1>GameShop</h1>
+                    <p>Espadas e Estilos de Combate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <div class="badge">
+            <i class="fas fa-store"></i> Loja Oficial
+        </div>
+        <h2>⚔️ Espadas e Estilos de Combate para Venda</h2>
+        <p>Entrega rápida e segura. Consulte disponibilidade.</p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="categories">
+        <button class="cat-btn active" data-cat="swords">⚔️ Espadas</button>
+        <button class="cat-btn" data-cat="combat">👊 Combate</button>
+        <button class="cat-btn" data-cat="clan">🔄 Clã & Raça</button>
+        <button class="cat-btn" data-cat="resources">� Informações</button>
+        <button class="cat-btn" data-cat="about">ℹ️ Sobre Nós</button>
+        <button class="cat-btn" data-cat="extras">⭐ Extras</button>
+    </div>
+
+    <!-- Products Grid (Sets will appear here) -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Simple Items Sections (always visible) -->
+    <div id="clanSection" class="simple-items">
+        <div class="section-title">
+            <i class="fas fa-users"></i>
+            <span>🔄 CLÃ & RAÇA</span>
+        </div>
+        <div class="items-grid" id="clanItems"></div>
+    </div>
+
+    <div id="aboutSection" class="simple-items">
+        <div class="section-title">
+            <i class="fas fa-info-circle"></i>
+            <span>ℹ️ SOBRE NÓS</span>
+        </div>
+        <div class="about-content">
+            <p>Bem-vindo à GameShop! Somos especializados em itens do jogo Sailor Piece no Roblox. Vendemos espadas, estilos de combate, rerolls de clã e raça, e fornecemos informações completas sobre todos os itens do jogo, incluindo como obtê-los.</p>
+            <p>Nossos produtos incluem:</p>
+            <ul>
+                <li>⚔️ Espadas lendárias e míticas</li>
+                <li>👊 Estilos de combate poderosos</li>
+                <li>🔄 Rerolls de clã e raça</li>
+                <li>📚 Informações detalhadas sobre itens, passivas, raças, traits, clãs, acessórios, runas, artefatos, auras, cosméticos e títulos</li>
+            </ul>
+            <p>Entrega rápida e segura via troca no jogo. Consulte disponibilidade e preços.</p>
+        </div>
+    </div>
+
+    <div id="extrasSection" class="simple-items">
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <span>⭐ EXTRAS</span>
+        </div>
+        <div class="extras-content">
+            <h3>Sailor Piece Spec Passive Tier List</h3>
+            <p>S-tier: Fortune Chosen, Eclipse, Berserker, Executioner</p>
+            <p>A-tier: Luck V, Damage V, Crit Chance V, Crit Damage V, Luck IV, Damage IV</p>
+            <p>B-tier: Crit Damage IV, Damage III, Luck III, Crit Chance IV, Damage II, Crit Damage III</p>
+            <p>C-tier: Crit Chance III, Damage I, Luck II, Crit Damage II, Crit Chance II</p>
+            <p>D-tier: Luck I, Crit Damage I, Crit Chance I</p>
+
+            <h3>Sailor Piece Race Tier List</h3>
+            <p>S-tier: Swordblessed, Galevorn, Kitsune</p>
+            <p>A-tier: Sunborn, Slime, Servant, Leviathan, Oni, Hollow</p>
+            <p>B-tier: Shinigami, Shadowborn, Player, Vessel, Limitless, Vampire</p>
+            <p>C-tier: Demon, Orc, Fishman, Mink</p>
+            <p>D-tier: Skypea, Human</p>
+
+            <h3>Sailor Piece Trait Tier List</h3>
+            <p>S-tier: Celestial, Singularity, Cataclysm, Overlord, Malevolent</p>
+            <p>A-tier: Transcendent, Infinity, Godspeed, Sovereign, Genesis</p>
+            <p>B-tier: Dominator, Unstoppable, Overdrive, Ascended</p>
+            <p>C-tier: Breaker, Sharpened, Vicious, Predator, Driven</p>
+            <p>D-tier: Balanced, Steady, Agile, Strong, Tough</p>
+
+            <h3>Sailor Piece Clan Tier List</h3>
+            <p>S-tier: Alter, Pride, Monarch</p>
+            <p>A-tier: Espada, Voldigoat, Mugetsu, Yamato, Zoldyck</p>
+            <p>B-tier: Raikage</p>
+            <p>C-tier: Sasaki</p>
+
+            <h3>Sailor Piece Accessory Tier List</h3>
+            <p>SS-tier: Alter Armor, Manipulator Outfit, Maiden Outfit</p>
+            <p>S-tier: Imperial Outfit, Sun Armor, Monarch Armor, Anos Outfit, Gilgamesh Armor</p>
+            <p>A-tier: Slime Wings, Divine Wheel, Ultimate Wings, Gojo Haori, Shadow Cloak</p>
+            <p>B-tier: Heart Wings, Aizen Haori, Hollow Mask, Alucard Coat, Ragna Sigil, Qin Shi Blindfold</p>
+            <p>C-tier: Jinwoo Cape, Sukuna Collar, Gojo Blindfold, Valentine Heart</p>
+            <p>D-tier: Yuji Hair, Saber Armor, Santa Hat</p>
+
+            <h3>Sailor Piece Rune Tier List</h3>
+            <p>S-tier: Havoc Rune, Wrath Rune, Fortune Rune</p>
+            <p>A-tier: Destruction Rune</p>
+            <p>B-tier: Inferno Rune, Blood Rune</p>
+            <p>C-tier: Frost Rune, Guardian Rune, Suppression Rune</p>
+
+            <h3>Sailor Piece Artifact Tier List</h3>
+            <p>S-tier: Celestial Rupture Set</p>
+            <p>A-tier: Void Reaver Set</p>
+            <p>B-tier: Black Horizon Set</p>
+            <p>C-tier: Crownless Regalia Set, Ashen Chronicles Set</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="container">
+        <p>Entrega rápida | Suporte 24h | Consulte para mais informações</p>
+        <p style="margin-top: 12px;">© 2025 GameShop - Todos os itens são entregues via troca no jogo</p>
+    </div>
+</div>
+
+<script>
+    // Swords Data
+    const swords = [
+        {
+            name: "Katana",
+            quantity: 1,
+            items: "Comprada na Ilha Inicial por 2.500 moedas.",
+            howto: "Comprada na Ilha Inicial por 2.500 moedas."
+        },
+        {
+            name: "Dark Blade",
+            quantity: 1,
+            items: "Comprada na Ilha da Neve por 250.000 moedas e 150 gemas.",
+            howto: "Comprada na Ilha da Neve por 250.000 moedas e 150 gemas."
+        },
+        {
+            name: "Saber",
+            quantity: 1,
+            items: "Obtido após derrotar o chefe Saber (2% de chance) ou trocado por 65 fichas de chefe.",
+            howto: "Obtido após derrotar o chefe Saber (2% de chance) ou trocado por 65 fichas de chefe."
+        },
+        {
+            name: "Jinwoo",
+            quantity: 1,
+            items: "Completa-se a missão do treinador Junwoo e compra-se por 2,5M de moedas.",
+            howto: "Completa-se a missão do treinador Junwoo e compra-se por 2,5M de moedas."
+        },
+        {
+            name: "Rimuru",
+            quantity: 1,
+            items: "30M moedas, 20.000 gemas, 9x Pulse de Sábio, 6x Selo Tempestade, 3x Resto de Lâmina, 1x Núcleo de Lâmina.",
+            howto: "Compra no treinador Rimuru com: 30M moedas, 20.000 gemas, 9x Pulse de Sábio, 6x Selo Tempestade, 3x Resto de Lâmina, 1x Núcleo de Lâmina."
+        },
+        {
+            name: "Ragna",
+            quantity: 1,
+            items: "1M moedas, 4.500 gemas, 7x Marca de Wyrm, 3x Floresta Negra, 1x Requiem Prateado.",
+            howto: "Compra no NPC Ragna com: 1M moedas, 4.500 gemas, 7x Marca de Wyrm, 3x Floresta Negra, 1x Requiem Prateado."
+        },
+        {
+            name: "Aizen",
+            quantity: 1,
+            items: "6M moedas, 10.000 gemas, 10x Colares de Mirage, 6x Prismas de Ilusão, 3x Núcleos de Ratsu, 1x Fragmento de Ayoku.",
+            howto: "Completa-se a missão Aizen e compra-se por: 6M moedas, 10.000 gemas, 10x Colares de Mirage, 6x Prismas de Ilusão, 3x Núcleos de Ratsu, 1x Fragmento de Ayoku."
+        },
+        {
+            name: "Ichigo",
+            quantity: 1,
+            items: "5M moedas, 8.500 gemas, 2x Chama de Alma, 4x Núcleo Espiritual, 8x Fragmento de Alma.",
+            howto: "Compra no NPC Ichigo com: 5M moedas, 8.500 gemas, 2x Chama de Alma, 4x Núcleo Espiritual, 8x Fragmento de Alma."
+        },
+        {
+            name: "Shadow",
+            quantity: 1,
+            items: "10M moedas, 15.000 gemas, 1x Núcleo Atômico, 4x Essência Sombra, 8x Semente Vazia, 20x Cápsula Umbral.",
+            howto: "Compra no NPC Shadow com: 10M moedas, 15.000 gemas, 1x Núcleo Atômico, 4x Essência Sombra, 8x Semente Vazia, 20x Cápsula Umbral."
+        },
+        {
+            name: "Shadow Monarch",
+            quantity: 1,
+            items: "Título Rei das Sombras, Espada Jinwoo, 10x Núcleo Monarca, 5x Essência Monarca, 2x Punhal Kamish, 1x Cristal Sombra.",
+            howto: "Compra no NPC Shadow Monarch com: Título Rei das Sombras, Espada Jinwoo, 10x Núcleo Monarca, 5x Essência Monarca, 2x Punhal Kamish, 1x Cristal Sombra."
+        },
+        {
+            name: "Blessed Maiden",
+            quantity: 1,
+            items: "Título Imperatriz Astral, Sinal Celestial, 3x Núcleo Aero, 8x Essência Gale, 14x Resto de Maré, 25x Relíquia Tempestade, 32.500 gemas.",
+            howto: "Compra no NPC Shadow Monarch com: Título Imperatriz Astral, Sinal Celestial, 3x Núcleo Aero, 8x Essência Gale, 14x Resto de Maré, 25x Relíquia Tempestade, 32.500 gemas."
+        },
+        {
+            name: "True Aizen",
+            quantity: 1,
+            items: "Título Ser Transcendente, Espada Aizen, 1x Fragmento de Evolução, 3x Núcleo Transcendente, 8x Essência Divina, 15x Anel de Fusão, 75x Símbolo de Crisálida, 35.000 gemas.",
+            howto: "Compra no NPC True Aizen com: Título Ser Transcendente, Espada Aizen, 1x Fragmento de Evolução, 3x Núcleo Transcendente, 8x Essência Divina, 15x Anel de Fusão, 75x Símbolo de Crisálida, 35.000 gemas."
+        },
+        {
+            name: "Yamato",
+            quantity: 1,
+            items: "Título Soberano da Espada, Raça Bendita, 1x Coração Azul, 3x Tempestades Silenciosas, 7x Essência Yamato, 14x Vontade Congelada, 30.000 gemas.",
+            howto: "Compra no NPC Yamato com: Título Soberano da Espada, Raça Bendita, 1x Coração Azul, 3x Tempestades Silenciosas, 7x Essência Yamato, 14x Vontade Congelada, 30.000 gemas."
+        },
+        {
+            name: "Escanor",
+            quantity: 1,
+            items: "Obtido ao derrotar o chefe Escanor na Boss Rush.",
+            howto: "Obtido ao derrotar o chefe Escanor na Boss Rush."
+        }
+    ];
+
+    // Combat Data
+    const combat = [
+        {
+            name: "Combat",
+            quantity: 1,
+            items: "Default melee spec.",
+            howto: "Default melee spec."
+        },
+        {
+            name: "Yuji",
+            quantity: 1,
+            items: "1x Divergent Pulse, 3x Flash Impact, 7x Energy Core.",
+            howto: "Shibuya Station Island: 1x Divergent Pulse, 3x Flash Impact, 7x Energy Core."
+        },
+        {
+            name: "Gojo",
+            quantity: 1,
+            items: "750.000 moedas, 4.000 gemas, 6x Void Fragment, 3x Limitless Ring, 1x Infinity Core.",
+            howto: "Shibuya Station Island: 750.000 moedas, 4.000 gemas, 6x Void Fragment, 3x Limitless Ring, 1x Infinity Core."
+        },
+        {
+            name: "Sukuna",
+            quantity: 1,
+            items: "1.250.000 moedas, 5.000 gemas, 6x Cursed Finger, 3x Dismantle Fang, 1x Crimson Heart.",
+            howto: "Shibuya Station Island: 1.250.000 moedas, 5.000 gemas, 6x Cursed Finger, 3x Dismantle Fang, 1x Crimson Heart."
+        },
+        {
+            name: "Qin Shi",
+            quantity: 1,
+            items: "250x Boss Tickets ou 500.000 moedas, 2.500 gemas, 3x Imperial Seal, 7x Jade Tablet.",
+            howto: "Boss Island: 250x Boss Tickets ou 500.000 moedas, 2.500 gemas, 3x Imperial Seal, 7x Jade Tablet."
+        },
+        {
+            name: "Alucard",
+            quantity: 1,
+            items: "Título Vampire King, Raça Vampire, 6.500.000 moedas, 10.000 gemas, 1x Casull, 1x Blood Ring, 5x Soul Amulet.",
+            howto: "Sailor Island: Título Vampire King, Raça Vampire, 6.500.000 moedas, 10.000 gemas, 1x Casull, 1x Blood Ring, 5x Soul Amulet."
+        },
+        {
+            name: "Madoka",
+            quantity: 1,
+            items: "Título Star Maiden, 20.000.000 moedas, 15.000 gemas, 100x Heart, 8x Divine Fragment, 5x Sacred Bow, 3x Radiant Core, 1x Pink Gem.",
+            howto: "Shinjuku Island: Título Star Maiden, 20.000.000 moedas, 15.000 gemas, 100x Heart, 8x Divine Fragment, 5x Sacred Bow, 3x Radiant Core, 1x Pink Gem."
+        },
+        {
+            name: "Strongest of Today",
+            quantity: 1,
+            items: "Título Strongest Sorcerer, 1x Infinity Essence, 3x Blue Singularity, 9x Reversal Pulse, Consume 6 Six Eyes.",
+            howto: "Shinjuku Island: Título Strongest Sorcerer, 1x Infinity Essence, 3x Blue Singularity, 9x Reversal Pulse, Consume 6 Six Eyes."
+        },
+        {
+            name: "Strongest in History",
+            quantity: 1,
+            items: "Título Disgraced One, 1x Cursed Flesh, 3x Malevolent Soul, 7x Vessel Ring, 20x Awakened Cursed Fingers.",
+            howto: "Valentine Island: Título Disgraced One, 1x Cursed Flesh, 3x Malevolent Soul, 7x Vessel Ring, 20x Awakened Cursed Fingers."
+        },
+        {
+            name: "Gilgamesh",
+            quantity: 1,
+            items: "Título Golden King, 25.000.000 moedas, 22.500 gemas, 12x Throne Remnant, 6x Ancient Shard, 3x Golden Essence, 1x Phantasm Core.",
+            howto: "Boss Island: Título Golden King, 25.000.000 moedas, 22.500 gemas, 12x Throne Remnant, 6x Ancient Shard, 3x Golden Essence, 1x Phantasm Core."
+        },
+        {
+            name: "Anos",
+            quantity: 1,
+            items: "Título Demon King, Clã Voldigoat, 65x Calamity Seal, 12x Demonic Fragment, 6x Demonic Shard, 2x Destruction Eye, 1x Imperial Mark.",
+            howto: "Academy Island: Título Demon King, Clã Voldigoat, 65x Calamity Seal, 12x Demonic Fragment, 6x Demonic Shard, 2x Destruction Eye, 1x Imperial Mark."
+        },
+        {
+            name: "Saber Alter",
+            quantity: 1,
+            items: "Título Corrupt Tyrant, 1x Corrupt Crown, 3x Corruption Core, 8x Alter Essence, 15x Morgan Remnant, 25x Dark Grail, 35.000 gemas.",
+            howto: "Boss Island: Título Corrupt Tyrant, 1x Corrupt Crown, 3x Corruption Core, 8x Alter Essence, 15x Morgan Remnant, 25x Dark Grail, 35.000 gemas."
+        },
+        {
+            name: "Blessed Maiden",
+            quantity: 1,
+            items: "Título Astral Empress, 1x Celestial Mark, 3x Aero Core, 8x Gale Essence, 14x Tide Remnant, 25x Tempest Relic, 32.500 gemas.",
+            howto: "Boss Island: Título Astral Empress, 1x Celestial Mark, 3x Aero Core, 8x Gale Essence, 14x Tide Remnant, 25x Tempest Relic, 32.500 gemas."
+        }
+    ];
+
+    // Items Data
+    const clanItems = [
+        { name: "Reinício do Clã", qty: 2000, icon: "fa-arrows-spin" },
+        { name: "Reiniciar Corrida", qty: 10000, icon: "fa-person-running" },
+        { name: "Reinicialização de Atributo", qty: 9000, icon: "fa-chart-line" }
+    ];
+
+    // Resource Items Data
+    const resourceItems = [
+        { name: "Wood", howto: "Dado por qualquer mob (baixa chance)." },
+        { name: "Iron", howto: "Dado apenas por mobs da Ilha da Selva e após." },
+        { name: "Obsidian", howto: "Dado por mobs da Ilha do Deserto e após." },
+        { name: "Mythril", howto: "Dado por mobs da Ilha do Deserto e após." },
+        { name: "Haki Color Reroll", howto: "Dado por mini-chefes e chefes mundiais." },
+        { name: "Race Reroll", howto: "Dado principalmente por chefes." },
+        { name: "Trait Reroll", howto: "Dado por chefes mundiais e raramente por mobs regulares." },
+        { name: "Boss Ticket", howto: "Dado por todos os chefes mundiais (usado para trocas)." },
+        { name: "Limitless Ring", howto: "Dado pelo chefe Gojo (spawn a cada 7min30s)." },
+        { name: "Void Fragment", howto: "Dado pelo chefe Gojo (spawn a cada 7min30s)." },
+        { name: "Cursed Finger", howto: "Dado pelo chefe Sukuna (spawn a cada 7min30s)." },
+        { name: "Abyss Edge", howto: "Dado pelo chefe Jin Woo (spawn a cada 10min)." },
+        { name: "Boss Key", howto: "Raramente dado por missões (usado para invocar chefes)." },
+        { name: "Black Frost", howto: "Dado pelo chefe Ragna (spawn a cada 5min)." },
+        { name: "Wyrm Brand", howto: "Dado pelo chefe Ragna (spawn a cada 5min)." },
+        { name: "Silver Requiem", howto: "Dado pelo chefe Ragna (spawn a cada 5min)." },
+        { name: "Dungeon Key", howto: "Dado por chefes mundiais (exceto Shadow) e encontrado em caixas." },
+        { name: "Limitless Key", howto: "Dado pelo chefe Gojo." },
+        { name: "Malevolent Key", howto: "Dado pelo chefe Sukuna (30% de chance) ou raramente por inimigos de Causa." },
+        { name: "Awakened Cursed Finger", howto: "Dado pelo chefe Strongest In History (15%–25% de chance)." },
+        { name: "Reversal Pulse", howto: "Dado pelo chefe Strongest Of Today (15%–25% de chance)." },
+        { name: "Vessel Ring", howto: "Dado pelo chefe Strongest In History (6%–8% de chance)." },
+        { name: "Dungeon Token", howto: "Ganho ao completar dungeons (1 a 4 tokens, dependendo da dificuldade)." },
+        { name: "Soul Fragment", howto: "Dado pelo chefe Ichigo (6% de chance)." },
+        { name: "Slime Shard", howto: "Dado por inimigos Slime Warrior." },
+        { name: "Sage Pulse", howto: "Dado pelo chefe Rimuru." },
+        { name: "Monarch Core", howto: "Dado pelo chefe Shadow Monarch (6,75%–12% de chance)." },
+        { name: "Monarch Essence", howto: "Dado pelo chefe Shadow Monarch (2,75%–6,5% de chance)." },
+        { name: "Crimson Heart", howto: "Dado pelo chefe Jin Woo (spawn a cada 10min)." },
+        { name: "Shadow Heart", howto: "Dado pelo chefe Jin Woo (spawn a cada 10min)." },
+        { name: "Radiant Core", howto: "Dado pelo chefe Madoka." },
+        { name: "Sacred Bow", howto: "Dado pelo chefe Madoka." },
+        { name: "Golden Essence", howto: "Dado pelo chefe Gilgamesh (1,5%–2,5% de chance)." },
+        { name: "Ancient Shard", howto: "Dado pelo chefe Gilgamesh (4,5%–6,5% de chance)." },
+        { name: "Cursed Talisman", howto: "Raramente dado por inimigos de Curse." },
+        // Spec Passives
+        { name: "Escolhido pela Fortuna", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: 17.5-30% Chance para +1 Drop, +5-10% Sorte, +5-12.5% Dano. Chance de Rolagem: 0.2%" },
+        { name: "Eclipse", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +2-3.5% Chance Crítica, +10-20% Dano, +5-10% Sorte. Chance de Rolagem: 1%" },
+        { name: "Berserker", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +20-30% Dano, +5-15% Dano Crítico. Chance de Rolagem: 1%" },
+        { name: "Executor", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +25-40% Dano a NPCs abaixo de 50% HP, +2-4% Chance Crítica, +7.5-15% Dano Crítico. Chance de Rolagem: 0.2%" },
+        { name: "Sorte V", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +7.5-15% Sorte. Chance de Rolagem: 1%" },
+        { name: "Dano V", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +25-35% Dano. Chance de Rolagem: 1%" },
+        { name: "Chance Crítica V", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +2.5-5% Chance Crítica. Chance de Rolagem: 1%" },
+        { name: "Dano Crítico V", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +8-18% Dano Crítico. Chance de Rolagem: 1%" },
+        { name: "Sorte IV", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +5-10% Sorte. Chance de Rolagem: 5%" },
+        { name: "Dano IV", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +17.5-25% Dano. Chance de Rolagem: 5%" },
+        { name: "Dano Crítico IV", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +6-12% Dano Crítico. Chance de Rolagem: 5%" },
+        { name: "Dano III", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +15-20% Dano. Chance de Rolagem: 15%" },
+        { name: "Sorte III", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +3-7% Sorte. Chance de Rolagem: 15%" },
+        { name: "Chance Crítica IV", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +1.5-2.5% Chance Crítica. Chance de Rolagem: 5%" },
+        { name: "Dano II", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +10-15% Dano. Chance de Rolagem: 28.75%" },
+        { name: "Dano Crítico III", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +4-8% Dano Crítico. Chance de Rolagem: 15%" },
+        { name: "Chance Crítica III", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +0.75-1.5% Chance Crítica. Chance de Rolagem: 15%" },
+        { name: "Dano I", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +5-10% Dano. Chance de Rolagem: 50.05%" },
+        { name: "Sorte II", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +2-5% Sorte. Chance de Rolagem: 28.75%" },
+        { name: "Dano Crítico II", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +2-5% Dano Crítico. Chance de Rolagem: 28.75%" },
+        { name: "Chance Crítica II", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +0.5-1% Chance Crítica. Chance de Rolagem: 28.75%" },
+        { name: "Sorte I", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +1-2.5% Sorte. Chance de Rolagem: 50.05%" },
+        { name: "Dano Crítico I", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +1-3% Dano Crítico. Chance de Rolagem: 50.05%" },
+        { name: "Chance Crítica I", howto: "Aplicado a Espadas e Especificações de Combate. Bônus: +0.25-0.5% Chance Crítica. Chance de Rolagem: 50.05%" },
+        // Races
+        { name: "Abênçoado pela Espada", howto: "Raça Mítica. Bônus: +80% HP Máximo, +75% Dano, +20% Multiplicador de Dano de Espada, +3% Lifesteal, +10% Redução de Dano." },
+        { name: "Galevorn", howto: "Raça Mítica. Bônus: +80% HP Máximo, +75% Dano, +20% Multiplicador de Dano de Combate Corpo a Corpo, +3% Lifesteal, +10% Redução de Dano." },
+        { name: "Kitsune", howto: "Raça Mítica. Bônus: +60% HP Máximo, +25% Multiplicador de Sorte, +50% Dano, +10% Multiplicador de Dano de Espada, +10% Multiplicador de Dano de Combate Corpo a Corpo." },
+        { name: "Nascido do Sol", howto: "Raça Lendária. Bônus: +80% HP Máximo, +70% Dano, +20% Multiplicador de Dano de Espada, +3% Lifesteal, +10% Redução de Dano." },
+        { name: "Slime", howto: "Raça Lendária. Bônus: +70% HP Máximo, +65% Dano, +17% Multiplicador de Dano de Espada, +3% Lifesteal, +10% Redução de Dano." },
+        { name: "Servo", howto: "Raça Lendária. Bônus: +75% HP Máximo, +67% Dano, +17% Multiplicador de Dano de Combate Corpo a Corpo, +4% Lifesteal, +10% Redução de Dano." },
+        { name: "Leviathan", howto: "Raça Lendária. Bônus: +65% HP Máximo, +60% Dano, +17% Multiplicador de Dano de Espada, +5% Lifesteal." },
+        { name: "Oni", howto: "Raça Lendária. Bônus: +65% HP Máximo, +20% Multiplicador de Dano de Combate Corpo a Corpo, +55% Dano, +10% Redução de Dano." },
+        { name: "Hollow", howto: "Raça Lendária. Bônus: +20% Dano de Ichigo (Espada), +50% Dano, +60% HP Máximo." },
+        { name: "Shinigami", howto: "Raça Épica. Bônus: +50% HP Máximo, +20% Dano de Aizen (Espada), +45% Dano." },
+        { name: "Shadowborn", howto: "Raça Épica. Bônus: +55% HP Máximo, +20% Dano de Shadow (Espada), +50% Dano." },
+        { name: "Player", howto: "Raça Épica. Bônus: +45% HP Máximo, +20% Dano de Jinwoo (Espada), +40% Dano." },
+        { name: "Vessel", howto: "Raça Épica. Bônus: +40% HP Máximo, +20% Dano de Sukuna (Combate Corpo a Corpo), +35% Dano." },
+        { name: "Limitless", howto: "Raça Épica. Bônus: +40% HP Máximo, +25% Dano de Gojo (Combate Corpo a Corpo), +30% Dano." },
+        { name: "Vampire", howto: "Raça Épica. Bônus: +5% Lifesteal, +30% HP Máximo, +25% Dano." },
+        { name: "Demon", howto: "Raça Comum. Bônus: +20% Velocidade de Sprint, +35% HP Máximo, +30% Dano." },
+        { name: "Orc", howto: "Raça Comum. Bônus: +15% HP Máximo, +15% Dano." },
+        { name: "Fishman", howto: "Raça Comum. Bônus: +15% Ganho de Dinheiro, +15% Ganho de Experiência." },
+        { name: "Mink", howto: "Raça Comum. Bônus: +20% Altura do Salto, +20% Velocidade de Sprint." },
+        { name: "Skypea", howto: "Raça Comum. Bônus: +2 Saltos Extras." },
+        { name: "Human", howto: "Raça Comum. Bônus: Nenhum." },
+        // Traits
+        { name: "Celestial", howto: "Trait Mítico. Bônus: 1.65x Defesa, 2.20x Dano, 30% Redução de Cooldown." },
+        { name: "Singularity", howto: "Trait Mítico. Bônus: 1.75x Defesa, 2.10x Dano, 30% Redução de Cooldown." },
+        { name: "Cataclysm", howto: "Trait Mítico. Bônus: 1.7x Defesa, 2x Dano, 30% Redução de Cooldown." },
+        { name: "Overlord", howto: "Trait Mítico. Bônus: 2x Defesa, 1.9x Dano, 25% Redução de Cooldown." },
+        { name: "Malevolent", howto: "Trait Mítico. Bônus: 1.50x Defesa, 1.80x Dano, 20% Redução de Cooldown." },
+        { name: "Transcendent", howto: "Trait Lendário. Bônus: 1.65x Defesa, 1.75x Dano, 20% Redução de Cooldown." },
+        { name: "Infinity", howto: "Trait Lendário. Bônus: 1.60x Defesa, 1.70x Dano, 20% Redução de Cooldown." },
+        { name: "Godspeed", howto: "Trait Lendário. Bônus: 1.50x Defesa, 1.55x Dano, 25% Redução de Cooldown." },
+        { name: "Sovereign", howto: "Trait Lendário. Bônus: 1.85x Defesa, 1.65x Dano, 15% Redução de Cooldown." },
+        { name: "Genesis", howto: "Trait Lendário. Bônus: 1.40x Defesa, 1.40x Dano, 15% Redução de Cooldown." },
+        { name: "Dominator", howto: "Trait Épico. Bônus: 1.45x Defesa, 1.50x Dano, 10% Redução de Cooldown." },
+        { name: "Unstoppable", howto: "Trait Épico. Bônus: 1.70x Defesa, 1.45x Dano." },
+        { name: "Overdrive", howto: "Trait Épico. Bônus: 1.35x Defesa, 1.30x Dano, 10% Redução de Cooldown." },
+        { name: "Ascended", howto: "Trait Épico. Bônus: 1.35x Defesa, 1.40x Dano." },
+        { name: "Breaker", howto: "Trait Comum. Bônus: 1.55x Defesa, 1.30x Dano." },
+        { name: "Sharpened", howto: "Trait Comum. Bônus: 1.10x Defesa, 1.35x Dano." },
+        { name: "Vicious", howto: "Trait Comum. Bônus: 1.15x Defesa, 1.25x Dano, 5% Redução de Cooldown." },
+        { name: "Predator", howto: "Trait Comum. Bônus: 1.15x Defesa, 1.30x Dano." },
+        { name: "Driven", howto: "Trait Comum. Bônus: 1.10x Defesa, 1.15x Dano, 5% Redução de Cooldown." },
+        { name: "Balanced", howto: "Trait Comum. Bônus: 1.20x Defesa, 1.20x Dano." },
+        { name: "Steady", howto: "Trait Comum. Bônus: 1.15x Defesa, 1.25x Dano." },
+        { name: "Agile", howto: "Trait Comum. Bônus: -10% Cooldown." },
+        { name: "Strong", howto: "Trait Comum. Bônus: 1.05x Defesa, 1.15x Dano." },
+        { name: "Tough", howto: "Trait Comum. Bônus: 1.15x Defesa, 1.10x Dano." },
+        // Clans
+        { name: "Alter", howto: "Clã. Bônus: +35% Dano, +50% HP Máximo, +10% Dano de Combate Corpo a Corpo, +12% Sorte. A cada 5 habilidades, a próxima ganha um multiplicador de 1.5x DMG." },
+        { name: "Pride", howto: "Clã. Bônus: +30% Dano, +45% HP Máximo, +10% Dano de Espada, +10% Sorte. Hits consecutivos aumentam o dano em 0.002x por 6s (máx. 1.2x)." },
+        { name: "Monarch", howto: "Clã. Bônus: +27% Dano, +40% HP Máximo, +7% Dano de Espada, +10% Sorte. 20% de chance para +1 drop." },
+        { name: "Espada", howto: "Clã. Bônus: +32% Dano, +50% HP Máximo, +10% Dano de Espada, +10% Sorte. A cada 10 habilidades ganha +20% DMG por 6s." },
+        { name: "Voldigoat", howto: "Clã. Bônus: +25% Dano, +35% HP Máximo, +7% Dano de Combate Corpo a Corpo, +10% Redução de Dano, +25% Dano a NPCs abaixo de 50% HP." },
+        { name: "Mugetsu", howto: "Clã. Bônus: +20% Dano, +25% HP Máximo, +5% Redução de Dano, +2% Lifesteal." },
+        { name: "Yamato", howto: "Clã. Bônus: +17% Dano, +27% HP Máximo, +5% Dano de Combate Corpo a Corpo, +20% Ganho de Gemas." },
+        { name: "Zoldyck", howto: "Clã. Bônus: +15% Dano, +20% HP Máximo, +20% Velocidade de Sprint, +15% Ganho de Gemas." },
+        { name: "Raikage", howto: "Clã. Bônus: +10% Dano, +15% HP Máximo, +10% Altura do Salto, +10% Ganho de Dinheiro, +10% Ganho de Gemas." },
+        { name: "Sasaki", howto: "Clã. Bônus: +7% Dano, +10% HP Máximo, +10% Ganho de XP." },
+        // Accessories
+        { name: "Alter Armor", howto: "Acessório SS. Bônus: +150% Defesa, +115% Dano, +35% Redução de Dano. Obtenção: Alter Saber Boss (0.85% Chance) [Pity: 145]." },
+        { name: "Manipulator Outfit", howto: "Acessório SS. Bônus: +135% Defesa, +105% Dano, +25% Redução de Dano. Obtenção: True Aizen Boss (0.75% Chance) [Pity: 140]." },
+        { name: "Maiden Outfit", howto: "Acessório SS. Bônus: +130% Defesa, +100% Dano, +25% Redução de Dano. Obtenção: Blessed Maiden Boss (0.8% Chance) [Pity: 140]." },
+        { name: "Imperial Outfit", howto: "Acessório S. Bônus: +125% Defesa, +95% Dano, +25% Redução de Dano. Obtenção: Yamato Boss (1% Chance) [Pity: 125]." },
+        { name: "Sun Armor", howto: "Acessório S. Bônus: +120% Defesa, +90% Dano, +25% Redução de Dano. Obtenção: Escanor Boss (0.85% Chance) [Pity: 125]." },
+        { name: "Monarch Armor", howto: "Acessório S. Bônus: +115% Defesa, +85% Dano, +25% Redução de Dano. Obtenção: Shadow Monarch Boss (0.75% Chance) [Pity: 140]." },
+        { name: "Anos Outfit", howto: "Acessório S. Bônus: +110% Defesa, +82% Dano, +20% Redução de Dano. Obtenção: Anos Boss (0.75% Chance) [Pity: 115]." },
+        { name: "Gilgamesh Armor", howto: "Acessório S. Bônus: +105% Defesa, +80% Dano, +25% Redução de Dano. Obtenção: Anos Boss (0.75% Chance) [Pity: 115]." },
+        { name: "Slime Wings", howto: "Acessório A. Bônus: +100% Defesa, +75% Dano, +25% Redução de Dano. Obtenção: Rimuru Boss (1.25% Chance) [Pity: 150]." },
+        { name: "Divine Wheel", howto: "Acessório A. Bônus: +95% Defesa, +70% Dano, +25% Redução de Dano. Obtenção: Strongest in History Boss (1.25% Chance) [Pity: 125]." },
+        { name: "Ultimate Wings", howto: "Acessório A. Bônus: +90% Defesa, +70% Dano, +25% Redução de Dano. Obtenção: Madoka Boss (1.5% Chance) [Pity: 115]." },
+        { name: "Gojo Haori", howto: "Acessório A. Bônus: +90% Defesa, +67% Dano, +25% Redução de Dano. Obtenção: Strongest of Today Boss (1.25% Chance) [Pity: 125]." },
+        { name: "Shadow Cloak", howto: "Acessório A. Bônus: +85% Defesa, +65% Dano, +25% Redução de Dano. Obtenção: Shadow Boss (0.85% Chance) [Pity: 125]." },
+        { name: "Heart Wings", howto: "Acessório B. Bônus: +80% Defesa, +62% Dano, +25% Redução de Dano. Obtenção: Valentine Merchant (75 Hearts)." },
+        { name: "Aizen Haori", howto: "Acessório B. Bônus: +75% Defesa, +60% Dano, +25% Redução de Dano. Obtenção: Aizen Boss (4% Chance) [Pity: 85]." },
+        { name: "Hollow Mask", howto: "Acessório B. Bônus: +75% Defesa, +60% Dano, +25% Redução de Dano. Obtenção: Ichigo Boss (2% Chance) [Pity: 135]." },
+        { name: "Alucard Coat", howto: "Acessório B. Bônus: +65% Defesa, +57% Dano, +25% Redução de Dano. Obtenção: Alucard Boss (3% Chance) [Pity: 50]." },
+        { name: "Ragna Sigil", howto: "Acessório B. Bônus: +70% Defesa, +55% Dano, +25% Redução de Dano. Obtenção: Ragna Boss (2% Chance) [Pity: 85]." },
+        { name: "Qin Shi Blindfold", howto: "Acessório B. Bônus: +55% Defesa, +55% Dano, +27% Redução de Dano. Obtenção: Qin Shi Boss (2.5% Chance) [Pity: 100]." },
+        { name: "Jinwoo Cape", howto: "Acessório B. Bônus: +65% Defesa, +50% Dano, +25% Redução de Dano. Obtenção: Jinwoo Boss (3% Chance) [Pity: 50]." },
+        { name: "Sukuna Collar", howto: "Acessório B. Bônus: +70% Defesa, +50% Dano. Obtenção: Sukuna Boss (4% Chance) [Pity: 40]." },
+        { name: "Gojo Blindfold", howto: "Acessório B. Bônus: +65% Defesa, +45% Dano. Obtenção: Gojo Boss (5% Chance) [Pity: 35]." },
+        { name: "Valentine Heart", howto: "Acessório C. Bônus: +60% Defesa, +45% Dano, +20% Redução de Dano. Obtenção: Cupid Trial Quest." },
+        { name: "Yuji Hair", howto: "Acessório C. Bônus: +55% Defesa, +42% Dano, +22% Redução de Dano. Obtenção: Yuji Boss (5% Chance) [Pity: 35]." },
+        { name: "Saber Armor", howto: "Acessório C. Bônus: +60% Defesa, +40% Dano, +20% Redução de Dano. Obtenção: Saber Boss (5% Chance) [Pity: 35]." },
+        { name: "Santa Hat", howto: "Acessório D. Bônus: +55% Defesa, +40% Dano, +15% Redução de Dano. Obtenção: Santa Quest." },
+        // Runes
+        { name: "Havoc Rune", howto: "Runa S. Bônus: +82% Dano. Obtenção: Completar Rune Dungeons." },
+        { name: "Wrath Rune", howto: "Runa S. Bônus: +40-59% Dano. Obtenção: Completar Rune Dungeons." },
+        { name: "Fortune Rune", howto: "Runa S. Bônus: +10-15% Sorte. Obtenção: Completar Rune Dungeons." },
+        { name: "Destruction Rune", howto: "Runa A. Bônus: +25-37% Dano. Obtenção: Completar Rune Dungeons." },
+        { name: "Inferno Rune", howto: "Runa B. Bônus: Queima inimigos por 70-104% do dano por 4 segundos. Obtenção: Completar Rune Dungeons." },
+        { name: "Blood Rune", howto: "Runa B. Bônus: Sangra inimigos por 65-97% do dano por 5 segundos. Obtenção: Completar Rune Dungeons." },
+        { name: "Frost Rune", howto: "Runa C. Bônus: Congela inimigos por 2-3 segundos e causa +30-44% dano bônus. Obtenção: Completar Rune Dungeons." },
+        { name: "Guardian Rune", howto: "Runa C. Bônus: +39-59% HP Máximo. Obtenção: Completar Rune Dungeons." },
+        { name: "Suppression Rune", howto: "Runa C. Bônus: +10-15% Redução de DMG. Obtenção: Completar Rune Dungeons." },
+        // Artifact Sets
+        { name: "Celestial Rupture Set", howto: "Conjunto S. 2 Peças: +15% Dano, +12.5% Dano Crítico. 4 Peças: +15% Chance Crítica, +1.5% Lifesteal. Obtenção: Shinjuku Island, Valentine Island, Slime Island, Academy Island." },
+        { name: "Void Reaver Set", howto: "Conjunto A. 2 Peças: +6.5% Dano, +1% Lifesteal. 4 Peças: +12.5% Chance Crítica, +15% Dano Crítico. Obtenção: Chefes." },
+        { name: "Black Horizon Set", howto: "Conjunto B. 2 Peças: +7.5% Dano, +5% HP. 4 Peças: +10% Chance Crítica, +20% Dano Crítico. Obtenção: Hueco Mundo." },
+        { name: "Crownless Regalia Set", howto: "Conjunto C. 2 Peças: +12% HP, +5% Dano. 4 Peças: +10% Chance Crítica, +15% Dano Crítico. Obtenção: Desert Island, Snow Island, Shibuya Station." },
+        { name: "Ashen Chronicles Set", howto: "Conjunto C. 2 Peças: +5% Dano, +15% Dano Crítico. 4 Peças: +7.5% Redução de Dano, +15% HP. Obtenção: Jungle Island." },
+        // Auras
+        { name: "Saiyan Aura", howto: "Aura. Bônus: 1.15x Dano. Obtenção: Aura Crate." },
+        { name: "Fallen Aura", howto: "Aura. Bônus: 1.15x Dano. Obtenção: Aura Crate." },
+        { name: "Winged Aura", howto: "Aura. Bônus: 1.15x Dano. Obtenção: Aura Crate." },
+        { name: "Hellfire Aura", howto: "Aura. Bônus: 1.15x Dano. Obtenção: Aura Crate." },
+        { name: "Corrupted Aura", howto: "Aura. Bônus: 1.125x Dano. Obtenção: Aura Crate." },
+        { name: "Commander Aura", howto: "Aura. Bônus: 1.125x Dano. Obtenção: Aura Crate." },
+        { name: "Ultra Instinct Aura", howto: "Aura. Bônus: 1.125x Dano. Obtenção: Aura Crate." },
+        { name: "Psycho Aura", howto: "Aura. Bônus: 1.125x Dano. Obtenção: Aura Crate." },
+        { name: "Valentine Aura", howto: "Aura. Bônus: 1.1x Dano. Obtenção: Valentine Event." },
+        { name: "Gambler Aura", howto: "Aura. Bônus: 1.1x Dano. Obtenção: Aura Crate." },
+        { name: "Singer Aura", howto: "Aura. Bônus: 1.1x Dano. Obtenção: Aura Crate." },
+        { name: "Rose Aura", howto: "Aura. Bônus: 1.075x Dano. Obtenção: Aura Crate." },
+        { name: "Alter Aura", howto: "Aura. Bônus: 1.05x Dano. Obtenção: Aura Crate." },
+        // Cosmetics
+        { name: "Commander Cape", howto: "Cosmético. Bônus: +20% HP, +15% Dano. Obtenção: Cosmetics Crate." },
+        { name: "Scarlet Reaper", howto: "Cosmético. Bônus: +15% HP, +12.5% Dano. Obtenção: Cosmetics Crate." },
+        { name: "Crimson Helmet", howto: "Cosmético. Bônus: +12.5% HP, +10% Dano. Obtenção: Cosmetics Crate." },
+        { name: "Thunder Cape", howto: "Cosmético. Bônus: +10% HP, +7.5% Dano. Obtenção: Cosmetics Crate." },
+        { name: "Avenger Belt", howto: "Cosmético. Bônus: +7.5% HP, +5% Dano. Obtenção: Cosmetics Crate." },
+        // Titles
+        { name: "Novice", howto: "Título Inicial. Bônus: Nenhum. Obtenção: Padrão." },
+        { name: "Apprentice", howto: "Título de Nível. Bônus: +10% Dinheiro, +5% Gemas. Obtenção: Nível 1,000." },
+        { name: "Warrior", howto: "Título de Nível. Bônus: +10% XP, +15% Dinheiro, +10% Gemas. Obtenção: Nível 2,500." },
+        { name: "Champion", howto: "Título de Nível. Bônus: +15% XP, +20% Dinheiro, +15% Gemas. Obtenção: Nível 5,000." },
+        { name: "Collector", howto: "Título de Coleção. Bônus: +15% XP, +25% Dinheiro, +20% Gemas. Obtenção: 200 Drops de Item." },
+        { name: "Hoarder", howto: "Título de Coleção. Bônus: +20% XP, +30% Dinheiro, +25% Gemas. Obtenção: 1,000 Drops de Item." },
+        { name: "Treasure Hunter", howto: "Título de Coleção. Bônus: +25% XP, +40% Dinheiro, +30% Gemas. Obtenção: 3,000 Drops de Item." },
+        { name: "Golden Tyrant", howto: "Título de Coleção. Bônus: +35% XP, +55% Dinheiro, +40% Gemas. Obtenção: 10,000 Drops de Item." },
+        { name: "Lucky Novice", howto: "Título de Chefes. Bônus: +10% Sorte. Obtenção: Matar 10 Chefes." },
+        { name: "Fortune Seeker", howto: "Título de Chefes. Bônus: +12.5% Sorte. Obtenção: Matar 25 Chefes." },
+        { name: "Lucky Star", howto: "Título de Chefes. Bônus: +15% Sorte. Obtenção: Matar 75 Chefes." },
+        { name: "Blessed One", howto: "Título de Chefes. Bônus: +20% Sorte. Obtenção: Matar 250 Chefes." },
+        { name: "The Chosen One", howto: "Título de Chefes. Bônus: +25% Sorte. Obtenção: Matar 500 Chefes." },
+        { name: "Blessed Sovereign", howto: "Título de Chefes. Bônus: +32.5% Sorte. Obtenção: Matar 1,250 Chefes." },
+        { name: "Destiny Marked", howto: "Título de Chefes. Bônus: +40% Sorte. Obtenção: Matar 2,500 Chefes." },
+        { name: "Blade Master", howto: "Título de Drops de Chefes. Bônus: +15% Dano. Obtenção: Saber Boss (5% Chance) [Pity: 35]." },
+        { name: "Honored One", howto: "Título de Drops de Chefes. Bônus: +17.5% Dano. Obtenção: Gojo Boss (5% Chance) [Pity: 35]." },
+        { name: "Curse King", howto: "Título de Drops de Chefes. Bônus: +20% Dano. Obtenção: Sukuna Boss (4% Chance) [Pity: 40]." },
+        { name: "Shadow Monarch", howto: "Título de Drops de Chefes. Bônus: +25% Dano. Obtenção: Jinwoo Boss (3% Chance) [Pity: 50]." },
+        { name: "Manipulator", howto: "Título de Drops de Chefes. Bônus: +35% Dano. Obtenção: Aizen Boss (2% Chance) [Pity: 85]." },
+        { name: "King of Beginning", howto: "Título de Drops de Chefes. Bônus: +27.5% Dano. Obtenção: Qin Shi Boss (1.5% Chance) [Pity: 100]." },
+        { name: "Living Weapon", howto: "Título de Drops de Chefes. Bônus: +16.5% Dano. Obtenção: Yuji Boss (5% Chance) [Pity: 35]." },
+        { name: "Eminence in Shadow", howto: "Título de Drops de Chefes. Bônus: +40% Dano. Obtenção: Shadow Boss (1% Chance) [Pity: 125]." },
+        { name: "Vampire King", howto: "Título de Drops de Chefes. Bônus: +32.5% Dano. Obtenção: Alucard Boss (2.5% Chance) [Pity: 50]." },
+        { name: "Soul Reaper", howto: "Título de Drops de Chefes. Bônus: +37.5% Dano. Obtenção: Ichigo Boss (1% Chance) [Pity: 135]." },
+        { name: "Strongest Sorcerer", howto: "Título de Drops de Chefes. Bônus: +45% Dano. Obtenção: Strongest of Today Boss (1% Chance) [Pity: 125]." },
+        { name: "Disgraced One", howto: "Título de Drops de Chefes. Bônus: +50% Dano. Obtenção: Strongest in History Boss (1% Chance) [Pity: 125]." },
+        { name: "Demon Lord", howto: "Título de Drops de Chefes. Bônus: +55.5% Dano. Obtenção: Rimuru Boss (0.9% Chance) [Pity: 150]." },
+        { name: "Golden King", howto: "Título de Drops de Chefes. Bônus: +57.5% Dano. Obtenção: Gilgamesh Boss (1% Chance) [Pity: 125]." },
+        { name: "Demon King", howto: "Título de Drops de Chefes. Bônus: +60% Dano. Obtenção: Anos Boss (1% Chance) [Pity: 115]." },
+        { name: "King of Shadows", howto: "Título de Drops de Chefes. Bônus: +62.5% Dano. Obtenção: Shadow Monarch Boss (0.8% Chance) [Pity: 140]." },
+        { name: "The One", howto: "Título de Drops de Chefes. Bônus: +65% Dano. Obtenção: Escanor Boss (0.85% Chance) [Pity: 125]." },
+        { name: "Blade Sovereign", howto: "Título de Drops de Chefes. Bônus: +65% Dano. Obtenção: Yamato Boss (1% Chance) [Pity: 125]." },
+        { name: "Astral Empress", howto: "Título de Drops de Chefes. Bônus: +70% Dano. Obtenção: Blessed Maiden Boss (0.8% Chance) [Pity: 140]." },
+        { name: "Transcendent Being", howto: "Título de Drops de Chefes. Bônus: +72.5% Dano. Obtenção: True Aizen Boss (0.75% Chance) [Pity: 140]." },
+        { name: "Corrupt Tyrant", howto: "Título de Drops de Chefes. Bônus: +75% Dano. Obtenção: Alter Saber Boss (0.85% Chance) [Pity: 145]." },
+        { name: "Cupid's Chosen", howto: "Título de Evento. Bônus: +25% Dano, +20% XP. Obtenção: Cupid Quest (Valentine Event)." },
+        { name: "Santa's Helper", howto: "Título de Evento. Bônus: +15% Dano, +15% XP. Obtenção: Santa Quest (Christmas Event)." },
+        { name: "Dragon Slayer", howto: "Título de Evento. Bônus: +30% Dano. Obtenção: Ragna Boss (2% Chance) [Pity: 85]." },
+        { name: "Star Maiden", howto: "Título de Evento. Bônus: +50% Dano. Obtenção: Madoka Boss (1.2% Chance) [Pity: 115]." }
+    ];
+
+    // Render Grid
+    function renderGrid(filter = "all") {
+        const grid = document.getElementById("productsGrid");
+        if (filter === "resources") {
+            renderResources();
+            return;
+        }
+        if (filter === "swords") {
+            renderSwords();
+            return;
+        }
+        if (filter === "combat") {
+            renderCombat();
+            return;
+        }
+        // For all, perhaps show nothing or combine, but since all is active, maybe show a message or something.
+        grid.innerHTML = `<div style="text-align: center; padding: 40px; color: #6b7280;">Selecione uma categoria específica.</div>`;
+    }
+
+
+    // Render Simple Items
+    function renderSimpleItems() {
+        const clanContainer = document.getElementById("clanItems");
+        clanContainer.innerHTML = clanItems.map(item => `
+            <div class="item-row">
+                <div class="item-name">
+                    <i class="fas ${item.icon}"></i>
+                    <span>${item.name}</span>
+                </div>
+                <div class="item-qty">${item.qty.toLocaleString()}</div>
+                <input type="number" min="1" max="5000" value="1" class="qty-input">
+                <button class="buy-btn" onclick="selectItem('${item.name}', this.previousElementSibling.value)">Selecionar</button>
+            </div>
+        `).join('');
+    }
+
+    // Render Resources
+    function renderResources() {
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = resourceItems.map(item => `
+            <div class="product-card">
+                <div class="product-title">${item.name}</div>
+                <div class="card-footer">
+                    <button class="buy-btn" onclick="showHowtoResource('${item.name}')">Como Obter</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Swords
+    function renderSwords() {
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = swords.map(sword => `
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="quantity">${sword.quantity} kit</span>
+                </div>
+                <div class="product-title">${sword.name}</div>
+                <div class="items-list">
+                    ${sword.items.split(', ').map(item => `<span>📦 ${item}</span>`).join('')}
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn" onclick="showHowto('${sword.name}')">Como Obter</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Combat
+    function renderCombat() {
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = combat.map(spec => `
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="quantity">${spec.quantity} kit</span>
+                </div>
+                <div class="product-title">${spec.name}</div>
+                <div class="items-list">
+                    ${spec.items.split(', ').map(item => `<span>📦 ${item}</span>`).join('')}
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn" onclick="showHowto('${spec.name}')">Como Obter</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Accessories
+    // Selection Functions
+    function selectSet(name, qty) {
+        if (qty > 0) {
+            alert(`Selecionado ${qty} kit(s) do set ${name}`);
+        }
+    }
+
+    function selectItem(name, qty) {
+        if (qty > 0) {
+            alert(`Selecionado ${qty} unidade(s) de ${name}`);
+        }
+    }
+
+    // Modal Functions
+    function showHowto(name) {
+        let item = swords.find(s => s.name === name);
+        if (!item) item = combat.find(c => c.name === name);
+        if (item) {
+            document.getElementById("modalTitle").textContent = name;
+            document.getElementById("modalText").textContent = item.howto;
+            document.getElementById("modal").style.display = "block";
+        }
+    }
+
+    function showHowtoResource(name) {
+        const item = resourceItems.find(i => i.name === name);
+        document.getElementById("modalTitle").textContent = name;
+        document.getElementById("modalText").textContent = item.howto;
+        document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+
+    // Toast Notification
+    let toastTimeout;
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+        toastMsg.textContent = message;
+        toast.classList.add("show");
+        
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    // Contact Function (global)
+    window.showContact = function(itemName) {
+        showToast(`💰 ${itemName} - Chame no PV: @gamestore ou Discord: game_shop`);
+        // You can also copy to clipboard
+        navigator.clipboard.writeText("Chame no PV para comprar: @gamestore");
+    }
+
+    // Category Filtering with Section Toggle
+    let activeCategory = "swords";
+    
+    function filterCategory(category) {
+        activeCategory = category;
+        
+        // Update active button
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            if (btn.getAttribute('data-cat') === category) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        
+        // Filter sets
+        if (category !== "clan" && category !== "about" && category !== "extras") {
+            renderGrid(category);
+        }
+        
+        // Show/hide sections based on category
+        const clanSection = document.getElementById("clanSection");
+        const aboutSection = document.getElementById("aboutSection");
+        const extrasSection = document.getElementById("extrasSection");
+        const grid = document.getElementById("productsGrid");
+        
+        if (category === "clan") {
+            clanSection.style.display = "block";
+            aboutSection.style.display = "none";
+            extrasSection.style.display = "none";
+            grid.style.display = "none";
+        } else if (category === "about") {
+            clanSection.style.display = "none";
+            aboutSection.style.display = "block";
+            extrasSection.style.display = "none";
+            grid.style.display = "none";
+        } else if (category === "extras") {
+            clanSection.style.display = "none";
+            aboutSection.style.display = "none";
+            extrasSection.style.display = "block";
+            grid.style.display = "none";
+        } else {
+            clanSection.style.display = "none";
+            aboutSection.style.display = "none";
+            extrasSection.style.display = "none";
+            grid.style.display = "block";
+        }
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterCategory(btn.getAttribute('data-cat'));
+        });
+    });
+
+    // Initial Render
+    renderGrid("swords");
+    renderSimpleItems();
+</script>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+    </div>
+</div>
+
+</body>
+</html>

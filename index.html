@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GL Store | Sailor Piece</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f1e, #1a0a2e, #0f0a1f);
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b35, #ffb700);
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(90deg, rgba(15, 15, 30, 0.98), rgba(26, 10, 46, 0.98));
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(255, 183, 0, 0.4);
+            padding: 16px 0;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ffb700);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #ffb700, #ff006e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #8b8b9b;
+        }
+
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 0, 110, 0.15));
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 183, 0, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b35, #ffb700, #ff006e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #a0aec0;
+            font-size: 1rem;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 183, 0, 0.4);
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: #eef2ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .cat-btn:hover {
+            background: rgba(255, 107, 53, 0.25);
+            border-color: #ffb700;
+            transform: translateY(-2px);
+        }
+
+        .cat-btn.active {
+            background: linear-gradient(135deg, #ff6b35, #ffb700, #ff006e);
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            margin: 40px 0 30px 0;
+            background: linear-gradient(90deg, #ff6b35, #ffb700, #ff006e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .selector-container {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 183, 0, 0.2);
+        }
+
+        .selector {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 183, 0, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            color: #000000;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .selector:hover,
+        .selector:focus {
+            border-color: #ffb700;
+            background: rgba(255, 107, 53, 0.1);
+            outline: none;
+        }
+
+        .details-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 183, 0, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            display: none;
+        }
+
+        .details-container.active {
+            display: block;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-title {
+            color: #ffb700;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pros {
+            color: #4ade80;
+        }
+
+        .cons {
+            color: #ef4444;
+        }
+
+        .detail-content {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-left: 3px solid #ffb700;
+            border-radius: 6px;
+            color: #d1d5db;
+        }
+
+        .detail-content p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .detail-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .requirement-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .requirement-item span:first-child {
+            color: #ffb700;
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        .selection-box {
+            background: rgba(255, 107, 53, 0.12);
+            border-left: 4px solid #ffb700;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .qty-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .qty-input {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #000000;
+            border-radius: 6px;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #ff6b35, #ffb700, #ff006e);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 183, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: #ffb700;
+            transform: translateY(-2px);
+        }
+
+        .category-title {
+            color: #ffb700;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            color: #d1d5db;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.1);
+        }
+
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+
+        .about-content {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .about-content h3 {
+            color: #ffb700;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        .about-content p {
+            color: #d1d5db;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-content ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .about-content li {
+            color: #d1d5db;
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .about-content li:before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+        }
+
+        .tier-list {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 183, 0, 0.2);
+        }
+
+        .tier {
+            margin-bottom: 20px;
+        }
+
+        .tier-label {
+            color: #ffb700;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tier-items {
+            color: #d1d5db;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            color: #ffb700;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+            color: #ff6b35;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #ff006e, #ff4757);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+        }
+
+        .cart-panel {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .cart-panel h3 {
+            color: #ffb700;
+            margin-bottom: 8px;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-modal-content {
+            background: linear-gradient(135deg, rgba(15, 15, 30, 0.98), rgba(26, 10, 46, 0.98));
+            border: 2px solid rgba(255, 183, 0, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            color: #eef2ff;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .cart-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 183, 0, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .cart-modal-header h2 {
+            color: transparent;
+            background: linear-gradient(135deg, #ff6b35, #ffb700, #ff006e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-modal-header p {
+            color: #a0aec0;
+        }
+
+        .cart-modal-body {
+            margin-bottom: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .cart-modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .cart-modal-body::-webkit-scrollbar-track {
+            background: rgba(255, 183, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .cart-modal-body::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b35, #ffb700);
+            border-radius: 10px;
+        }
+
+        .cart-category-section {
+            margin-bottom: 25px;
+        }
+
+        .cart-category-title {
+            color: #ffb700;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255, 183, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ff6b35;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .cart-item:hover {
+            background: rgba(255, 107, 53, 0.15);
+            border-left-color: #ffb700;
+        }
+
+        .cart-item-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+            gap: 15px;
+        }
+
+        .cart-item-name {
+            color: #d1d5db;
+            flex: 1;
+        }
+
+        .cart-item-qty {
+            background: rgba(255, 183, 0, 0.2);
+            color: #ffb700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .cart-item-remove {
+            background: rgba(255, 0, 110, 0.2);
+            border: 1px solid rgba(255, 0, 110, 0.4);
+            color: #ff006e;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+        }
+
+        .cart-item-remove:hover {
+            background: rgba(255, 0, 110, 0.4);
+            border-color: #ff006e;
+        }
+
+        .cart-modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .cart-modal-footer button {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .cart-close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 183, 0, 0.3);
+            color: #eef2ff;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .cart-close-btn:hover {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 40px;
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            .categories {
+                gap: 8px;
+            }
+            .cat-btn {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+            .selector-container,
+            .details-container {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <h1>GL Store</h1>
+                    <p>Sailor Piece Official Store</p>
+                </div>
+            </div>
+            <div class="cart-icon" onclick="toggleCartModal()">
+                <i class="fas fa-shopping-cart"></i>
+                <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h2>⚔️ Bem-vindo à GL Store</h2>
+        <p>Sua fonte confiável de itens para Sailor Piece</p>
+    </div>
+
+    <div class="categories">
+        <button class="cat-btn active" data-page="about">ℹ️ Sobre Nós</button>
+        <button class="cat-btn" data-page="swords">⚔️ Espadas</button>
+        <button class="cat-btn" data-page="combat">👊 Combate</button>
+        <button class="cat-btn" data-page="clan">🔄 Clã & Raça</button>
+        <button class="cat-btn" data-page="misc">🎁 Diversos</button>
+        <button class="cat-btn" data-page="extras">⭐ Itens</button>
+    </div>
+
+    <!-- Página: Sobre Nós -->
+    <div id="about" class="content-section active">
+        <div class="section-title">
+            <i class="fas fa-info-circle"></i>
+            <span>Sobre a GL Store</span>
+        </div>
+        <div class="about-content">
+            <p>Bem-vindo à GL Store, sua loja oficial de itens para Sailor Piece no Roblox!</p>
+            
+            <h3>O Que Fazemos</h3>
+            <p>A GL Store é especializada em fornecer itens de alta qualidade para jogadores de Sailor Piece. Oferecemos:</p>
+            <ul>
+                <li>⚔️ Espadas lendárias e míticas com as melhores performances</li>
+                <li>👊 Estilos de combate poderosos e eficientes</li>
+                <li>🔄 Rerolls de Clã e Raça para otimizar seu personagem</li>
+                <li>📚 Guias completos sobre itens, raças, traits, clãs e muito mais</li>
+                <li>⭐ Informações detalhadas sobre tier lists e estratégias</li>
+            </ul>
+
+            <h3>Informações Sobre o Site</h3>
+            <p>A GL Store é uma plataforma confiável e segura para compra de itens em Sailor Piece. Todos os nossos itens são entregues via troca no jogo (in-game shop) com segurança e rapidez. Contamos com uma equipe dedicada pronta para atender suas necessidades 24/7.</p>
+
+            <h3>Como Efetuar seu Pedido</h3>
+            <ul>
+                <li>1️⃣ Explore as categorias disponíveis: Espadas, Combate, Clã & Raça, Diversos e Itens</li>
+                <li>2️⃣ Selecione os itens que deseja e a quantidade</li>
+                <li>3️⃣ Clique em "Adicionar ao Carrinho" para cada item escolhido</li>
+                <li>4️⃣ Revise seu carrinho de compras no painel acima</li>
+                <li>5️⃣ Após confirmar todos os itens, clique em "Ver Carrinho"</li>
+            </ul>
+
+            <h3>Próximos Passos - Importante! ⚠️</h3>
+            <p>Após selecionar todos os itens que deseja:</p>
+            <ul>
+                <li>📸 <strong>Tire um print (screenshot) da sua lista de compras</strong> que aparecerá na tela</li>
+                <li>🎫 <strong>Abra um ticket em nosso Discord</strong> com o print em anexo</li>
+                <li>📩 Nosso time entrará em contato para confirmar o pedido e combinar a entrega</li>
+            </ul>
+
+            <h3>Compromisso com o Cliente</h3>
+            <p>Na GL Store, oferecemos:</p>
+            <ul>
+                <li>✅ Entrega segura e rápida via troca no jogo</li>
+                <li>✅ Preços competitivos e justos</li>
+                <li>✅ Suporte 24/7 para resolver dúvidas</li>
+                <li>✅ Informações sempre atualizadas sobre o jogo</li>
+                <li>✅ Conselhos de especialistas para montar sua build perfeita</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Página: Espadas -->
+    <div id="swords" class="content-section">
+        <div class="section-title">
+            <i class="fas fa-sword"></i>
+            <span>Espadas</span>
+        </div>
+        <div class="selector-container">
+            <p style="margin-bottom: 10px; color: #a0aec0;">Selecione uma espada para ver detalhes completos:</p>
+            <select id="swordSelect" class="selector">
+                <option value="">-- Escolha uma Espada --</option>
+            </select>
+        </div>
+        <div id="swordDetails" class="details-container"></div>
+    </div>
+
+    <!-- Página: Combate -->
+    <div id="combat" class="content-section">
+        <div class="section-title">
+            <i class="fas fa-fist"></i>
+            <span>Estilos de Combate</span>
+        </div>
+        <div class="selector-container">
+            <p style="margin-bottom: 10px; color: #a0aec0;">Selecione um estilo de combate para ver detalhes completos:</p>
+            <select id="combatSelect" class="selector">
+                <option value="">-- Escolha um Estilo --</option>
+            </select>
+        </div>
+        <div id="combatDetails" class="details-container"></div>
+    </div>
+
+    <!-- Página: Clã & Raça -->
+    <div id="clan" class="content-section">
+        <div class="section-title">
+            <i class="fas fa-users"></i>
+            <span>Clã & Raça (Rerolls)</span>
+        </div>
+        <div class="selector-container">
+            <p style="margin-bottom: 10px; color: #a0aec0;">Selecione o tipo de giro que deseja:</p>
+            <select id="giroTypeSelect" class="selector" onchange="changeGiroType()">
+                <option value="">-- Escolha uma Opção --</option>
+                <option value="clan">🔄 Giro de Clã</option>
+                <option value="race">🔄 Giro de Raça</option>
+            </select>
+        </div>
+        <div id="giroContent"></div>
+    </div>
+
+    <!-- Página: Diversos (Chaves) -->
+    <div id="misc" class="content-section">
+        <div class="section-title">
+            <i class="fas fa-box"></i>
+            <span>Diversos</span>
+        </div>
+        <div class="selector-container">
+            <div class="grid-2">
+                <div>
+                    <p style="margin-bottom: 10px; color: #a0aec0; font-weight: 600;">Selecione uma Chave:</p>
+                    <select id="keySelect" class="selector" onchange="updateKeyLimit()">
+                        <option value="">-- Escolha uma Chave --</option>
+                    </select>
+                    <div class="selection-box" style="margin-top: 15px;">
+                        <div class="detail-title">Seletor de quantidade</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                            <button class="buy-btn" style="padding: 6px 10px; font-size: 0.9rem;" onclick="selectKeyWithAmount(100)">100</button>
+                            <button class="buy-btn" style="padding: 6px 10px; font-size: 0.9rem;" onclick="selectKeyWithAmount(200)">200</button>
+                            <button class="buy-btn" style="padding: 6px 10px; font-size: 0.9rem;" onclick="selectKeyWithAmount(300)">300</button>
+                            <button class="buy-btn" style="padding: 6px 10px; font-size: 0.9rem;" onclick="selectKeyWithAmount(400)">400</button>
+                            <button class="buy-btn" style="padding: 6px 10px; font-size: 0.9rem;" onclick="selectKeyWithAmount(500)">500</button>
+                        </div>
+                        <div id="keyChosenText" style="color:#d1d5db;">Quantidade escolhida: 100</div>
+                        <button class="buy-btn" style="margin-top: 10px;" onclick="addToCart('Diversos', document.getElementById('keySelect').value !== '' ? keys[document.getElementById('keySelect').value].name : 'Chave não selecionada', selectedKeyAmount)">Adicionar Chave ao Carrinho</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="extras" class="content-section">
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <span>Itens</span>
+        </div>
+        <div id="extrasContent"></div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="container">
+        <p>Entrega rápida | Suporte 24h | Venda segura de itens</p>
+        <p style="margin-top: 12px;">© 2025 GL Store - Todos os itens são entregues via troca no jogo</p>
+    </div>
+</div>
+
+<!-- Modal do Carrinho - Novo Design -->
+<div id="cartModal" class="cart-modal" onclick="if(event.target === this) toggleCartModal()">
+    <div class="cart-modal-content">
+        <div class="cart-modal-header">
+            <h2>🛒 Seu Carrinho</h2>
+            <p>Itens selecionados para compra</p>
+        </div>
+        <div class="cart-modal-body" id="cartModalBody">
+            <!-- Os itens serão preenchidos aqui via JavaScript -->
+        </div>
+        <p id="cartEmptyMessage" style="text-align: center; color: #a0aec0; margin-bottom: 20px;">Seu carrinho está vazio</p>
+        <div class="cart-modal-footer">
+            <button class="buy-btn" onclick="clearCart(); updateCartModal()" style="background: linear-gradient(135deg, rgba(255, 0, 110, 0.4), rgba(255, 0, 110, 0.2)); border: 1px solid rgba(255, 0, 110, 0.5);">🗑️ Limpar Lista</button>
+            <button class="buy-btn" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(255, 0, 110, 0.3)); border: 1px solid rgba(255, 183, 0, 0.5);" onclick="toggleCartModal()">Fechar</button>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: #a0aec0; font-size: 0.9rem;">
+            <strong style="color: #ffb700;">📸 Dica:</strong> Screenshot desta tela e envie no nosso Discord para confirmar seu pedido!
+        </p>
+    </div>
+</div>
+
+<script>
+// Dados de Espadas com informações completas
+const swords = [
+    {
+        name: "True Aizen",
+        pros: "Extremamente alto dano | AoE incrível em todas as habilidades | Animações rápidas de Z, X e C | Excelente para farming de chefes e dungeons | Melhor espada no geral",
+        cons: "Muito difícil de obter e dominar",
+        trainer: "Judgement Island",
+        title: "'Transcendent Being' Title",
+        requirements: ["Aizen Sword", "1x Evolution Fragment", "3x Transcendent Core", "8x Divinity Essence", "15x Fusion Ring", "75x Chrysalis Sigil"]
+    },
+    {
+        name: "Yamato",
+        pros: "Alcance muito longo em ataques M1 | AoE excelente em todas as habilidades | Animações rápidas e cooldowns curtos | DPS muito alto | Excelente para farming",
+        cons: "Maioria das habilidades causa dano em um único hit",
+        trainer: "Judgement Island",
+        title: "'Blade Sovereign' Title + Swordblessed Trait",
+        requirements: ["1x Azure Heart", "3x Silent Storm", "7x Yamato Essence", "14x Frozen Will"]
+    },
+    {
+        name: "Shadow Monarch",
+        pros: "Dano geral mais alto de todas as espadas | Animações rápidas e cooldowns curtos | Incrível em todo conteúdo end-game | Dano de burst muito alto em V e F",
+        cons: "Muito difícil de obter | Não é a melhor para farming AFK",
+        trainer: "Dungeon Island",
+        title: "'King of Shadows' Title + Jinwoo Sword",
+        requirements: ["10x Monarch Core", "5x Monarch Essence", "2x Kamish Dagger", "1x Shadow Crystal"]
+    },
+    {
+        name: "Escanor",
+        pros: "Todas as habilidades têm AoE muito grande | Animações relativamente rápidas | Dano potencial muito bom | Ligeiramente melhor que Rimuru",
+        cons: "Maioria das habilidades causa dano em um único hit | Difícil de obter",
+        trainer: "Drops from Escanor (Boss Rush)",
+        title: "Taxa de Drop: Easy 0.6% | Medium 0.85% | Hard 1.25% | Extreme 1.85%",
+        requirements: ["Boss Rush - Qualquer dificuldade"]
+    },
+    {
+        name: "Rimuru",
+        pros: "AoE e dano muito bons em todas as habilidades | Habilidade X incrível para farming AFK de mobs | Cooldowns muito curtos | Espada excelente end-game",
+        cons: "Questline de Mastery difícil | Animações muito longas",
+        trainer: "Slime Island",
+        title: "'Demon Lord' Title",
+        requirements: ["30,000,000 Cash", "20,000 Gems", "9x Sage Pulse", "6x Tempest Seal", "3x Slime Remnant", "1x Slime Core"]
+    },
+    {
+        name: "Shadow",
+        pros: "Dano M1 muito bom | Animações rápidas e cooldowns curtos | Excelente espada para farming PvE | Dano e AoE muito bons em todas as habilidades",
+        cons: "Questline de Mastery extremamente longa | Você consegue melhores espadas com menos grind",
+        trainer: "Dungeon Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["10,000,000 Cash", "15,000 Gems", "1x Atomic Core", "4x Shadow Essence", "8x Void Seed", "20x Umbral Capsule"]
+    },
+    {
+        name: "Ichigo",
+        pros: "Melhor espada mid-game para obter no início | AoE e dano muito bons | Relativamente fácil de obter com sorte | Animações rápidas e muito iFrames",
+        cons: "Sem movimento F | Dano M1 baixo comparado com outras espadas",
+        trainer: "Hueco Mundo",
+        title: "500x Boss Tickets OU 5,000,000 Cash + 8,500 Gems",
+        requirements: ["2x Soul Flame", "4x Spiritual Core", "8x Soul Fragment"]
+    },
+    {
+        name: "Aizen",
+        pros: "Animações relativamente rápidas | Dano e AoE bons | Vários movimentos com iFrames",
+        cons: "Muito pior que Ichigo sem Mastery | Sem movimento F mesmo com Mastery | Difícil de obter",
+        trainer: "Hueco Mundo",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["6,000,000 Cash", "10,000 Gems", "1x Hogyoku Fragment", "3x Reiatsu Core", "6x Illusion Prism", "10x Mirage Pendant"]
+    },
+    {
+        name: "Ragna",
+        pros: "Dano e AoE decentes | Melhor que Jinwoo no geral",
+        cons: "Atualmente inacessível | Relativamente mid antes de terminar a questline de Mastery",
+        trainer: "Snow Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["1,000,000 Cash", "4,500 Gems", "1x Silver Requiem", "3x Black Frost", "7x Wyrm Brand"]
+    },
+    {
+        name: "Jinwoo",
+        pros: "Espada bom mid-game | AoE decente na maioria das habilidades",
+        cons: "Difícil de obter para uma espada mid-game | Pior DPS de todas as espadas míticas",
+        trainer: "Sailor Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["2,500,000 Cash", "7,500 Gems", "6x Abyss Edge", "3x Dark Ring", "1x Shadow Heart"]
+    },
+
+    {
+        name: "Gryphon",
+        pros: "Muito fácil de obter | Dano decente para early game | Boa opção até late game",
+        cons: "Pior que Saber no geral",
+        trainer: "Shinjuku Station",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["650,000 Cash", "650 Gems"]
+    },
+    {
+        name: "Dark Blade",
+        pros: "Melhor que maioria das frutas | Movimento X bom para farming de early mobs",
+        cons: "Saber é obviamente melhor",
+        trainer: "Snow Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["250,000 Cash", "150 Gems"]
+    },
+    {
+        name: "Katana",
+        pros: "Decente muito no início",
+        cons: "Pior que maioria das frutas",
+        trainer: "Starter Island",
+        title: "Espada Inicial",
+        requirements: ["2,500 Cash"]
+    }
+];
+
+// Dados de Combate com informações completas
+const combatSpecs = [
+    {
+        name: "Blessed Maiden",
+        pros: "Melhor Melee Combat Spec disponível | Ataques M1 rápidos | Dano geral excelente | Todas as habilidades com animações muito rápidas | Relativamente fácil de obter e dominar",
+        cons: "Maioria das habilidades atinge apenas alvos na sua frente",
+        trainer: "Boss Island",
+        title: "'Astral Empress' Title",
+        requirements: ["1x Celestial Mark", "3x Aero Core", "8x Gale Essence", "14x Tide Remnant", "25x Tempest Relic", "32,500 Gems"],
+        sets: ["1x Celestial Mark", "3x Aero Core", "8x Gale Essence", "14x Tide Remnant", "25x Tempest Relic"]
+    },
+    {
+        name: "Saber Alter",
+        pros: "Dano geral muito bom | Toda habilidade acerta múltiplas vezes | Muitos iFrames | Dano M1 excelente",
+        cons: "Animações de habilidade relativamente longas | Moveset lento comparado com Blessed Maiden",
+        trainer: "Boss Island",
+        title: "'Corrupt Tyrant' Title",
+        requirements: ["1x Corrupt Crown", "3x Corruption Core", "8x Alter Essence", "15x Morgan Remnant", "25x Dark Grail", "35,000 Gems"],
+        sets: ["1x Corrupt Crown", "3x Corruption Core", "8x Alter Essence", "15x Morgan Remnant", "25x Dark Grail"]
+    },
+    {
+        name: "Anos",
+        pros: "Dano de burst extremamente alto em V e F | Dano M1 muito bom | AoE muito grande na maioria das habilidades | Relativamente fácil de obter | Sem questline de Mastery",
+        cons: "Animações longas de habilidade | Várias habilidades que causam dano em um único hit",
+        trainer: "Academy Island",
+        title: "'Demon King' Title + 'Voldigoat' Clan",
+        requirements: ["65x Calamity Seal", "12x Demonic Fragment", "6x Demonic Shard", "2x Destruction Eye", "1x Imperial Mark"],
+        sets: ["65x Calamity Seal", "12x Demonic Fragment", "6x Demonic Shard", "2x Destruction Eye", "1x Imperial Mark"]
+    },
+    {
+        name: "Gilgamesh",
+        pros: "Dano geral muito bom | Animações rápidas | V e F têm muitos iFrames | Dano de burst alto",
+        cons: "Habilidades Z, X e C têm AoE muito estreito | No geral, pior que Anos mesmo com Mastery",
+        trainer: "Boss Island",
+        title: "'Golden King' Title",
+        requirements: ["25,000,000 Cash", "22,500 Gems", "12x Throne Remnant", "6x Ancient Shard", "3x Golden Essence", "1x Phantasm Core"],
+        sets: ["12x Throne Remnant", "6x Ancient Shard", "3x Golden Essence", "1x Phantasm Core"]
+    },
+    {
+        name: "Strongest in History",
+        pros: "Dano M1 mais alto de todos os Melee Combat specs | Todas as habilidades causam dano multi-hit | AoE e alcance excelentes na maioria das habilidades | Cooldowns curtos de habilidade",
+        cons: "Difícil de obter e dominar | Animações de habilidade relativamente longas",
+        trainer: "Valentine Island",
+        title: "'Disgraced One' Title",
+        requirements: ["1x Cursed Flesh", "3x Malevolent Soul", "7x Vessel Ring", "20x Awakened Cursed Fingers"],
+        sets: ["1x Cursed Flesh", "3x Malevolent Soul", "7x Vessel Ring", "20x Awakened Cursed Fingers"]
+    },
+    {
+        name: "Strongest of Today",
+        pros: "AoE gigante em todas as habilidades | Muitos iFrames na maioria dos movimentos | DPS muito alto no geral | Incrível para farming de Dungeons",
+        cons: "Dano M1 relativamente baixo | Difícil de obter e dominar",
+        trainer: "Shinjuku Island",
+        title: "'Strongest Sorcerer' Title",
+        requirements: ["1x Infinity Essence", "3x Blue Singularity", "9x Reversal Pulse", "Consume 6 Six Eyes"],
+        sets: ["1x Infinity Essence", "3x Blue Singularity", "9x Reversal Pulse", "Consume 6 Six Eyes"]
+    },
+    {
+        name: "Alucard",
+        pros: "Dano bom para um Melee Combat Spec mid-game | Animações rápidas e cooldowns baixos | Sem questline de Mastery",
+        cons: "Difícil de obter",
+        trainer: "Sailor Island",
+        title: "'Vampire King' Title + 'Vampire' Race",
+        requirements: ["6,500,000 Cash", "10,000 Gems", "1x Casull", "1x Blood Ring", "5x Soul Amulet"],
+        sets: ["1x Casull", "1x Blood Ring", "5x Soul Amulet"]
+    },
+    {
+        name: "Qin Shi",
+        pros: "Muito fácil de obter | Bom para pegar no início | Cooldowns curtos",
+        cons: "Animações de habilidade muito longas | Cai drasticamente depois",
+        trainer: "Boss Island",
+        title: "250x Boss Tickets OU 500,000 Cash + 2,500 Gems",
+        requirements: ["3x Imperial Seal", "7x Jade Tablet"],
+        sets: ["3x Imperial Seal", "7x Jade Tablet"]
+    },
+    {
+        name: "Sukuna",
+        pros: "Dano M1 decente | AoE bom e animações de habilidade rápidas | Muito bom para pegar no início",
+        cons: "Inútil no late game",
+        trainer: "Shibuya Station Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["1,250,000 Cash", "5,000 Gems", "6x Cursed Finger", "3x Dismantle Fang", "1x Crimson Heart"],
+        sets: ["6x Cursed Finger", "3x Dismantle Fang", "1x Crimson Heart"]
+    },
+    {
+        name: "Gojo",
+        pros: "Dano de habilidade bom | Fácil de obter",
+        cons: "Animações de habilidade longas | Pior Melee Combat Spec mítico",
+        trainer: "Shibuya Station Island",
+        title: "Requirements em Ouro e Gemas",
+        requirements: ["750,000 Cash", "4,000 Gems", "6x Void Fragment", "3x Limitless Ring", "1x Infinity Core"],
+        sets: ["6x Void Fragment", "3x Limitless Ring", "1x Infinity Core"]
+    },
+    {
+        name: "Yuji",
+        pros: "Bom se você conseguir muito cedo | AoE decente na maioria das habilidades | Melhor dano que Saber sword",
+        cons: "Alcance M1 muito curto | Sem habilidade V",
+        trainer: "Shibuya Station Island",
+        title: "Requirements de Items",
+        requirements: ["1x Divergent Pulse", "3x Flash Impact", "7x Energy Core"],
+        sets: ["1x Divergent Pulse", "3x Flash Impact", "7x Energy Core"]
+    },
+    {
+        name: "Combat",
+        pros: "Especificação de combate padrão",
+        cons: "Apenas bom até conseguir Katana Sword",
+        trainer: "Padrão",
+        title: "Spec de Combate Inicial",
+        requirements: ["Nenhum"],
+        sets: []
+    }
+];
+
+// Dados de Clãs
+const clans = [
+    { name: "Alter", tier: "S-tier" },
+    { name: "Pride", tier: "S-tier" },
+    { name: "Monarch", tier: "S-tier" },
+    { name: "Espada", tier: "A-tier" },
+    { name: "Voldigoat", tier: "A-tier" },
+    { name: "Mugetsu", tier: "A-tier" },
+    { name: "Yamato", tier: "A-tier" },
+    { name: "Zoldyck", tier: "A-tier" },
+    { name: "Raikage", tier: "B-tier" },
+    { name: "Sasaki", tier: "C-tier" }
+];
+
+// Dados de Raças
+const races = [
+    { name: "Abênçoado pela Espada", tier: "S-tier" },
+    { name: "Galevorn", tier: "S-tier" },
+    { name: "Kitsune", tier: "S-tier" },
+    { name: "Nascido do Sol", tier: "A-tier" },
+    { name: "Slime", tier: "A-tier" },
+    { name: "Servo", tier: "A-tier" },
+    { name: "Leviathan", tier: "A-tier" },
+    { name: "Oni", tier: "A-tier" },
+    { name: "Hollow", tier: "A-tier" },
+    { name: "Shinigami", tier: "B-tier" },
+    { name: "Shadowborn", tier: "B-tier" },
+    { name: "Player", tier: "B-tier" },
+    { name: "Vessel", tier: "B-tier" },
+    { name: "Limitless", tier: "B-tier" },
+    { name: "Vampire", tier: "B-tier" },
+    { name: "Demon", tier: "C-tier" },
+    { name: "Orc", tier: "C-tier" },
+    { name: "Fishman", tier: "C-tier" },
+    { name: "Mink", tier: "C-tier" },
+    { name: "Skypea", tier: "D-tier" },
+    { name: "Human", tier: "D-tier" }
+];
+
+// Dados de recursos
+const resources = [
+    { category: "Madeira", items: ["Madeira comum", "Madeira escura", "Madeira primordial"] },
+    { category: "Minério", items: ["Ferro", "Obsidiana", "Mithril"] },
+    { category: "Fragmentos", items: ["Fragmento Vazio", "Dedo Amaldiçoado", "Marca Celestial"] },
+    { category: "Essências", items: ["Essência Monarca", "Essência Sagrada", "Essência Radiante"] },
+    { category: "Moedas", items: ["Gold", "Gems", "Crystals"] },
+    { category: "Itens Especiais", items: ["Scroll de Mastery", "Fragmento de Poder", "Essência Lendária"] }
+];
+
+// Dados de Chaves
+const keys = [
+    { name: "Chave de Masmorra", max: 1000 },
+    { name: "Chave do Chefe", max: 1000 },
+    { name: "Chave Limitless", max: 500 },
+    { name: "Chave Malevola", max: 500 },
+    { name: "Graal Divino", max: 500 },
+    { name: "Graal Sombrio", max: 500 },
+    { name: "Tecla de Corrida", max: 500 }
+];
+
+// Dados de Itens Extras com máximos específicos
+const extraItems = [
+    { name: "Corruption Core", description: "Usado em upgrades de specs especiais.", perAdd: 3, maxTotal: null },
+    { name: "Aura Crate", description: "Caixa com auras aleatórias.", perAdd: 3, maxTotal: 15 },
+    { name: "Cosmetic Crate", description: "Caixa com cosméticos aleatórios.", perAdd: 3, maxTotal: 15 },
+    { name: "Blood Rings", description: "Anéis de sangue para upgrades.", perAdd: 3, maxTotal: null },
+    { name: "Soul Flame", description: "Chamas de alma para evolução.", perAdd: 3, maxTotal: null },
+    { name: "Chrysalis Sigils", description: "Sigilos de crisálida para itens lendários.", perAdd: 300, maxTotal: null },
+    { name: "Tempest Relic", description: "Relíquia de tempestade para upgrades.", perAdd: 200, maxTotal: null },
+    { name: "Dark Grails", description: "Graais sombrios para itens especiais.", perAdd: 500, maxTotal: null },
+    { name: "Transmutation Shards", description: "Fragmentos de transmutação (300 tipos).", perAdd: 50, maxTotal: null },
+    { name: "Corrupt Crown", description: "Coroa corrupta para specs.", perAdd: 3, maxTotal: null },
+    { name: "Evolution Fragments", description: "Fragmentos de evolução para espadas.", perAdd: 5, maxTotal: null },
+    { name: "Adamantites", description: "Adamantitas para crafts.", perAdd: 1000, maxTotal: null },
+    { name: "Passive Shards", description: "Fragmentos passivos para habilidades.", perAdd: 5000, maxTotal: null },
+    { name: "Atributo Fragment", description: "Fragmentos de atributo para stats.", perAdd: 5000, maxTotal: null }
+];
+
+// Tokens removidos por solicitação
+const tokens = [];
+
+let cartItems = [];
+
+function isPurchasableOnly(item) {
+    if (!item.requirements || item.requirements.length === 0) return false;
+    // Oculta itens que exigem Cash/Gems em qualquer requisito
+    return item.requirements.some(req => /Cash|Gems|gemas|gems|cash/i.test(req));
+}
+
+function addToCart(category, name, amount) {
+    // Valida quantidade por adição apenas para Itens
+    if (category === 'Itens') {
+        const item = extraItems.find(it => it.name === name);
+        if (item && amount > item.perAdd) {
+            alert(`Quantidade máxima por adição para ${name} é ${item.perAdd}.`);
+            return;
+        }
+    }
+
+    // Valida máximo total para itens com maxTotal
+    if (category === 'Itens') {
+        const item = extraItems.find(it => it.name === name);
+        if (item && item.maxTotal) {
+            const totalInCart = cartItems.filter(it => it.category === category && it.name === name).reduce((sum, it) => sum + it.amount, 0);
+            if (totalInCart + amount > item.maxTotal) {
+                alert(`Quantidade total máxima para ${name} é ${item.maxTotal}.`);
+                return;
+            }
+        }
+    }
+
+    // Para Diversos, Itens, Clã e Raça, permitir até 3 adições do mesmo item
+    const sameItemCount = cartItems.filter(it => it.category === category && it.name === name).length;
+    if (sameItemCount >= 3) {
+        alert(`Você já adicionou ${name} 3 vezes ao carrinho.`);
+        return;
+    }
+
+    cartItems.push({ category, name, amount });
+    renderCart();
+}
+
+function renderCart() {
+    const cartBadge = document.getElementById('cartBadge');
+    
+    // Atualizar badge
+    if (cartItems.length > 0) {
+        cartBadge.style.display = 'flex';
+        cartBadge.textContent = cartItems.length;
+    } else {
+        cartBadge.style.display = 'none';
+    }
+}
+
+function clearCart() {
+    cartItems = [];
+    renderCart();
+    updateCartModal();
+}
+
+function updateCartModal() {
+    const modalBody = document.getElementById('cartModalBody');
+    const emptyMessage = document.getElementById('cartEmptyMessage');
+    
+    if (cartItems.length === 0) {
+        modalBody.innerHTML = '';
+        emptyMessage.style.display = 'block';
+        return;
+    }
+    
+    emptyMessage.style.display = 'none';
+    
+    // Agrupar itens por categoria com índices
+    const grouped = {};
+    cartItems.forEach((item, index) => {
+        if (!grouped[item.category]) {
+            grouped[item.category] = [];
+        }
+        grouped[item.category].push({ ...item, index });
+    });
+    
+    // Renderizar por categoria
+    let html = '';
+    Object.keys(grouped).forEach(category => {
+        const items = grouped[category];
+        let emoji = '📦';
+        
+        if (category === 'Espada') emoji = '⚔️';
+        else if (category === 'Combate') emoji = '👊';
+        else if (category === 'Clã') emoji = '🔄';
+        else if (category === 'Raça') emoji = '🔄';
+        else if (category === 'Diversos') emoji = '🎁';
+        else if (category === 'Itens') emoji = '⭐';
+        
+        html += `
+            <div class="cart-category-section">
+                <div class="cart-category-title">${emoji} ${category}</div>
+                ${items.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-content">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-qty">Qty: ${item.amount}</span>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeCartItem(${item.index})">✕ Remover</button>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    });
+    
+    modalBody.innerHTML = html;
+}
+
+function removeCartItem(index) {
+    cartItems.splice(index, 1);
+    renderCart();
+    updateCartModal();
+}
+
+function toggleCartModal() {
+    const modal = document.getElementById('cartModal');
+    modal.classList.toggle('active');
+    if (modal.classList.contains('active')) {
+        updateCartModal();
+    }
+}
+
+function downloadCart() {
+    if (cartItems.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+    }
+    
+    let text = 'GL STORE - CARRINHO DE COMPRAS\\n';
+    text += '================================\\n\\n';
+    
+    const grouped = {};
+    cartItems.forEach(item => {
+        if (!grouped[item.category]) {
+            grouped[item.category] = [];
+        }
+        grouped[item.category].push(item);
+    });
+    
+    Object.keys(grouped).forEach(category => {
+        text += `${category}:\\n`;
+        grouped[category].forEach(item => {
+            text += `  - ${item.name} (Quantidade: ${item.amount})\\n`;
+        });
+        text += '\\n';
+    });
+    
+    text += '================================\\n';
+    text += 'Envie screenshot deste carrinho no Discord!\\n';
+    
+    navigator.clipboard.writeText(text).then(() => {
+        alert('✅ Lista copiada! Cole no Discord para confirmar seu pedido.');
+    }).catch(() => {
+        alert('Não foi possível copiar, mas você pode tirar um screenshot dessa tela!');
+    });
+}
+
+function viewCart() {
+    toggleCartModal();
+}
+
+function closeCart() {
+    document.getElementById('cartModal').classList.remove('active');
+}
+
+// Função para renderizar detalhes de espada
+function renderSwordDetails(sword) {
+    const basicDetails = `
+        <div class="detail-section">
+            <div class="detail-title pros">✓ Vantagens</div>
+            <div class="detail-content">
+                <p>${sword.pros.split(' | ').join('</p><p>')}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title cons">✗ Desvantagens</div>
+            <div class="detail-content">
+                <p>${sword.cons}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title">📍 Local do Treinador</div>
+            <div class="detail-content">
+                <p><strong>${sword.trainer}</strong></p>
+                <p>Título Necessário: <strong>${sword.title}</strong></p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title">📋 Requisitos</div>
+            <div class="detail-content">
+                ${sword.requirements.map(req => `<div class="requirement-item"><span>•</span> <span>${req}</span></div>`).join('')}
+            </div>
+        </div>`;
+
+    if (isPurchasableOnly(sword)) {
+        return `${basicDetails}
+            <div class="selection-box">
+                <div class="detail-title">Somente informações do estilo</div>
+                <div class="detail-content" style="color: #d1d5db;">Este item é adquirido por Gems/Cash. Não disponível no carrinho.</div>
+            </div>
+        `;
+    }
+
+    return `${basicDetails}
+        <div class="selection-box">
+            <div class="detail-title">Venda de item</div>
+            <div class="detail-content" style="color: #d1d5db;">Este item está disponível para adicionar no carrinho.</div>
+            <button class="buy-btn" style="margin-top: 10px;" onclick="addToCart('Espada', '${sword.name}', 1)">Adicionar ao Carrinho</button>
+        </div>
+    `;
+}
+
+// Função para renderizar detalhes de combate
+function renderCombatDetails(spec) {
+    let basicDetails = `
+        <div class="detail-section">
+            <div class="detail-title pros">✓ Vantagens</div>
+            <div class="detail-content">
+                <p>${spec.pros.split(' | ').join('</p><p>')}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title cons">✗ Desvantagens</div>
+            <div class="detail-content">
+                <p>${spec.cons}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title">📍 Local do Treinador</div>
+            <div class="detail-content">
+                <p><strong>${spec.trainer}</strong></p>
+                <p>Título Necessário: <strong>${spec.title}</strong></p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <div class="detail-title">📋 Requisitos</div>
+            <div class="detail-content">
+                ${spec.requirements.map(req => `<div class="requirement-item"><span>•</span> <span>${req}</span></div>`).join('')}
+            </div>
+        </div>`;
+
+    if (spec.sets && spec.sets.length > 0) {
+        basicDetails += `
+        <div class="detail-section">
+            <div class="detail-title">⚔️ SETS</div>
+            <div class="detail-content">
+                ${spec.sets.map(set => `<div class="requirement-item"><span>•</span> <span>${set}</span></div>`).join('')}
+            </div>
+        </div>`;
+    }
+
+    return `${basicDetails}
+        <div class="selection-box">
+            <div class="detail-title">Venda de item</div>
+            <div class="detail-content" style="color: #d1d5db;">Este estilo está disponível para adicionar no carrinho.</div>
+            <button class="buy-btn" style="margin-top: 10px;" onclick="addToCart('Combate', '${spec.name}', 1)">Adicionar ao Carrinho</button>
+        </div>
+    `;
+}
+
+
+// Inicializa o site
+function init() {
+    populateSwords();
+    populateCombat();
+    populateKeys();
+    updateKeyLimit();
+    populateExtras();
+    renderCart();
+}
+
+// Popula select de espadas
+function populateSwords() {
+    const select = document.getElementById('swordSelect');
+    const availableSwords = swords.filter(sword => !isPurchasableOnly(sword));
+    availableSwords.forEach((sword, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = sword.name;
+        select.appendChild(option);
+    });
+    select.addEventListener('change', (e) => {
+        const detailsDiv = document.getElementById('swordDetails');
+        if (e.target.value !== '') {
+            const sword = availableSwords[e.target.value];
+            detailsDiv.innerHTML = renderSwordDetails(sword);
+            detailsDiv.classList.add('active');
+        } else {
+            detailsDiv.classList.remove('active');
+        }
+    });
+}
+
+// Popula select de combate
+function populateCombat() {
+    const select = document.getElementById('combatSelect');
+    const availableCombat = combatSpecs.filter(spec => spec.name !== 'Combat');
+    availableCombat.forEach((spec, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = spec.name;
+        select.appendChild(option);
+    });
+    select.addEventListener('change', (e) => {
+        const detailsDiv = document.getElementById('combatDetails');
+        if (e.target.value !== '') {
+            const spec = availableCombat[e.target.value];
+            detailsDiv.innerHTML = renderCombatDetails(spec);
+            detailsDiv.classList.add('active');
+        } else {
+            detailsDiv.classList.remove('active');
+        }
+    });
+}
+
+// Função para mudar tipo de giro
+function changeGiroType() {
+    const select = document.getElementById('giroTypeSelect');
+    const type = select.value;
+    const contentDiv = document.getElementById('giroContent');
+
+    if (type === 'clan' || type === 'race') {
+        renderGiroPage(type);
+    } else {
+        contentDiv.innerHTML = '';
+    }
+}
+
+let selectedGiroAmount = 500;
+let selectedGiroItems = { clan: null, race: null };
+let selectedKeyAmount = 100;
+
+function setGiroAmount(amount) {
+    const amountLabel = document.getElementById('giroAmountLabel');
+    selectedGiroAmount = amount;
+    amountLabel.textContent = `Quantidade selecionada: ${amount}`;
+}
+
+function selectKeyWithAmount(amount) {
+    selectedKeyAmount = amount;
+    const keyChosenText = document.getElementById('keyChosenText');
+    if (keyChosenText) {
+        keyChosenText.textContent = `Quantidade escolhida: ${amount}`;
+    }
+}
+
+// Renderiza página de giro de clã ou raça
+function renderGiroPage(type) {
+    const contentDiv = document.getElementById('giroContent');
+    const label = type === 'clan' ? 'Clã' : 'Raça';
+    const maxGiros = type === 'clan' ? 500 : 5000;
+    const giroOptions = type === 'clan' ? [500] : [500,1000,1500,2000,2500,3000,3500,4000,4500,5000];
+    const giroMinMax = type === 'clan' ? '(máximo 500)' : '(mínimo 500, máximo 5000)';
+
+    const html = `
+        <div class="selector-container" style="margin-top: 20px;">
+            <p style="margin-bottom: 10px; color: #a0aec0;">Selecione quantos giros deseja ${giroMinMax}.</p>
+            <p style="color:#ffb700; font-weight:700; margin-bottom: 10px;">Requisito: mínimo 500 giros${type === 'clan' ? ', máximo 500' : ''}.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                ${giroOptions.map(v => `<button class="buy-btn" style="padding:6px 10px; font-size:0.85rem;" onclick="setGiroAmount(${v})">${v}</button>`).join('')}
+            </div>
+            <p id="giroAmountLabel" style="color:#d1d5db;">Quantidade selecionada: ${selectedGiroAmount}</p>
+            <button class="buy-btn" style="margin-top: 10px;" onclick="addGiroToCart('${type}')">Adicionar ao Carrinho</button>
+            <p id="giroResult" style="color:#84cc16; margin-top: 10px;"></p>
+        </div>
+        <div class="selector-container" style="margin-top: 15px;">
+            <h4 style="color: #ffb700; margin-bottom: 12px;">Observações</h4>
+            <div style="color: #d1d5db; font-size: 0.9rem; line-height: 1.5;">
+                <p>O reroll para ${label} funciona como uma roleta. Você pode adicionar até 3 vezes no carrinho.</p>
+                <p>Cada adição representa uma sessão de giros com a quantidade selecionada.</p>
+            </div>
+        </div>
+    `;
+
+    contentDiv.innerHTML = html;
+}
+
+function selectGiroItem(type, name) {
+    if (selectedGiroItems[type]) {
+        alert(`Você já selecionou ${selectedGiroItems[type]} para ${type === 'clan' ? 'Clã' : 'Raça'}. Só é permitido uma seleção por item.`);
+        return;
+    }
+
+    selectedGiroItems[type] = name;
+
+    alert(`Selecionado: ${selectedGiroAmount} giros em ${type === 'clan' ? 'Clã' : 'Raça'} ${name}`);
+
+    const button = document.querySelector(`#giroItem-${type}-${name.replace(/\s+/g,'-')}`);
+    if (button) {
+        button.textContent = 'Selecionado';
+        button.disabled = true;
+        button.style.opacity = '0.6';
+    }
+}
+
+function getPityByTier(tier) {
+    if (tier.includes('S')) return '0.8% base, +0.3% a cada 50 giros';
+    if (tier.includes('A')) return '0.4% base, +0.25% a cada 70 giros';
+    if (tier.includes('B')) return '0.2% base, +0.15% a cada 85 giros';
+    if (tier.includes('C')) return '0.1% base, +0.1% a cada 100 giros';
+    if (tier.includes('D')) return '0.05% base, +0.05% a cada 120 giros';
+    return 'Não disponível';
+}
+
+function addGiroToCart(type) {
+    const label = type === 'clan' ? 'Clã' : 'Raça';
+    addToCart(label, `Giro de ${label}`, selectedGiroAmount);
+    document.getElementById('giroResult').textContent = `Adicionado: ${selectedGiroAmount} giros de ${label} ao carrinho.`;
+}
+
+// Popula clãs
+function populateClans() {
+    const select = document.getElementById('clanSelect');
+    clans.forEach((clan, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${clan.name} (${clan.tier})`;
+        select.appendChild(option);
+    });
+}
+
+// Popula raças
+function populateRaces() {
+    const select = document.getElementById('raceSelect');
+    races.forEach((race, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${race.name} (${race.tier})`;
+        select.appendChild(option);
+    });
+}
+
+// Popula chaves
+function populateKeys() {
+    const select = document.getElementById('keySelect');
+    keys.forEach((key, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${key.name} (máx ${key.max})`;
+        select.appendChild(option);
+    });
+}
+
+function updateKeyLimit() {
+    const select = document.getElementById('keySelect');
+    const selectedKey = keys[select.value];
+    const keyChosenText = document.getElementById('keyChosenText');
+
+    if (selectedKey) {
+        if (selectedKeyAmount > selectedKey.max) {
+            selectedKeyAmount = selectedKey.max;
+        }
+        keyChosenText.textContent = `Quantidade escolhida: ${selectedKeyAmount} (máx ${selectedKey.max})`;
+    } else {
+        keyChosenText.textContent = `Quantidade escolhida: ${selectedKeyAmount}`;
+    }
+}
+
+
+
+// Popula extras
+function populateExtras() {
+    const content = document.getElementById('extrasContent');
+    content.innerHTML = `
+        <div class="tier-list">
+            <h3 style="color: #ffb700; margin-bottom: 20px;">Itens Disponíveis</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                ${extraItems.map(item => `
+                    <div class="category-card">
+                        <div class="category-title">${item.name}</div>
+                        <div class="tier-items">${item.description}</div>
+                        <div class="tier-items" style="font-weight: 600;">Por adição: até ${item.perAdd}${item.maxTotal ? ` | Total máx: ${item.maxTotal}` : ''}</div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                            <button onclick="changeQty('${item.name}', -1)">-</button>
+                            <input type="number" id="qty-${item.name.replace(/\s+/g,'-')}" value="1" min="1" max="${item.perAdd}" style="width: 60px; text-align: center;">
+                            <button onclick="changeQty('${item.name}', 1)">+</button>
+                        </div>
+                        <button class="buy-btn" style="margin-top: 10px;" onclick="addItemToCart('${item.name}')">Adicionar ao Carrinho</button>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function changeQty(name, delta) {
+    const input = document.getElementById(`qty-${name.replace(/\s+/g,'-')}`);
+    let val = parseInt(input.value) + delta;
+    const item = extraItems.find(it => it.name === name);
+    if (val < 1) val = 1;
+    if (val > item.perAdd) val = item.perAdd;
+    input.value = val;
+}
+
+function addItemToCart(name) {
+    const qty = parseInt(document.getElementById(`qty-${name.replace(/\s+/g,'-')}`).value);
+    addToCart('Itens', name, qty);
+}
+
+// Funções de seleção
+function selectSword(name) {
+    const qty = document.getElementById('swordQty').value;
+    alert(`Selecionado: ${qty}x ${name}`);
+}
+
+function selectCombat(name) {
+    const qty = document.getElementById('combatQty').value;
+    alert(`Selecionado: ${qty}x ${name}`);
+}
+
+function selectClanGiro(name, index) {
+    const qty = document.getElementById(`clanQty${index}`).value;
+    alert(`Selecionado: ${qty}x Reroll de Clã ${name}`);
+}
+
+function selectRaceGiro(name, index) {
+    const qty = document.getElementById(`raceQty${index}`).value;
+    alert(`Selecionado: ${qty}x Reroll de Raça ${name}`);
+}
+
+function selectKey() {
+    const select = document.getElementById('keySelect');
+    if (select.value) {
+        const key = keys[select.value];
+        alert(`Selecionado: ${selectedKeyAmount}x ${key.name}`);
+    } else {
+        alert('Escolha uma chave antes de selecionar.');
+    }
+}
+
+// Navegação
+document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        
+        btn.classList.add('active');
+        const pageId = btn.getAttribute('data-page');
+        document.getElementById(pageId).classList.add('active');
+    });
+});
+
+// Inicializa
+init();
+</script>
+
+</body>
+</html>
